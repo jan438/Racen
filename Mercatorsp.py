@@ -126,7 +126,7 @@ def scaleCoords(coord, height, scale):
 def generateScaledSegment(segment, height, scale):
     for coord in segment:
         yield scaleCoords(coord, height, scale)
-def writeSvgTrk(trkData, width, height, circuit, ind):
+def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
     maxPixels = 3000
     dropSinglePoints = False
     if width <= maxPixels and height <= maxPixels:
@@ -198,6 +198,8 @@ def writeSvgTrk(trkData, width, height, circuit, ind):
                 fp.write(' {} {}'.format(x, y))
             fp.write('" style="fill:none;stroke:blue"/>\n')
         fp.write('</g>\n')
+    circularSegments, straightSegments = searchCircularSegments(pitData)
+    print(len(straightSegments))
     fp.write('</svg>\n')
     fp.close()
 def GeoJSON_to_SVG(cx, circuit):
@@ -254,7 +256,7 @@ def GeoJSON_to_SVG(cx, circuit):
     trkData = calcProjection(origtrkData)
     trkData, width, height = moveProjectedData(trkData)
     ind = nearestpoint(wptData, origtrkData[0])
-    writeSvgTrk(trkData, width, height, circuit, ind)
+    writeSvgTrk(trkData, pitData, width, height, circuit, ind)
     return
 def mercatorProjection(coord):
     r = 6378137.0
