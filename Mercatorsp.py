@@ -13,6 +13,7 @@ from geopy.distance import great_circle
 sec1color = "#db4a25"   #red
 sec2color = "#58fdff"   #blue
 sec3color = "#fae44a"   #yellow
+pitcolor = "#000000"   # black
 
 def get_property(properties, key, default='noname'):
     return properties.get(key) or properties.get(key.capitalize(), default)
@@ -204,9 +205,8 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
         for segment in straightSegments:
             fp.write('<path d="M')
             for x, y in generateScaledSegment(segment, height, scale):
-                print(x, y)
                 fp.write(' {} {}'.format(x, y))
-            fp.write('" style="fill:none;stroke:blue"/>\n')
+            fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(pitcolor))
         fp.write('</g>\n')
     fp.write('</svg>\n')
     fp.close()
