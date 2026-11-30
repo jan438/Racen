@@ -65,6 +65,15 @@ def parseGpx(gpxxml):
                 )
                 if(trackSegData != []):
                      trkData.append(trackSegData)
+        else:
+            for trackseg in track.getElementsByTagName('trkseg'):
+                trackSegData = []
+                for point in trackseg.getElementsByTagName('trkpt'):
+                    trackSegData.append(
+                    (float(point.attributes['lon'].value), float(point.attributes['lat'].value))
+                )
+                if(trackSegData != []):
+                     pitData.append(trackSegData)
     wptData = []
     for wpt in gpx.getElementsByTagName('wpt'):
         lon = wpt.attributes['lon'].value
