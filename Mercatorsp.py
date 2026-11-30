@@ -51,6 +51,7 @@ def parseGpx(gpxxml):
         print('Terminating.', file = sys.stderr)
         sys.exit(1)
     trkData = []
+    pitData = []
     for track in gpx.getElementsByTagName('trk'):
         name = track.getElementsByTagName('name')
         namestr = name[0].firstChild.nodeValue
@@ -71,7 +72,7 @@ def parseGpx(gpxxml):
         lat = wpt.attributes['lat'].value
         name = wpt.getElementsByTagName('name')[0].firstChild.data
         wptData.append((name, lon, lat))
-    return trkData, wptData
+    return trkData, pitData, wptData
 def calcProjection(trkData):
     projectedData = []
     for segment in trkData:
@@ -240,7 +241,7 @@ def GeoJSON_to_SVG(cx, circuit):
         properties = feature['properties']
         process_geometry(geom, properties, custom_symbol, gpx, circuit)
     gpxxml = gpx.to_xml()
-    origtrkData, wptData = parseGpx(gpxxml)
+    origtrkData, pitData, wptData = parseGpx(gpxxml)
     if origtrkData == []:
         print('No data to convert. Terminating.', file = sys.stderr)
         sys.exit(1)
