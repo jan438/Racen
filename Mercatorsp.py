@@ -47,7 +47,6 @@ def process_geometry(geom, properties, custom_symbol, gpx, circuit):
 def parseGpx(gpxxml):
     try:
         gpx = parseString(gpxxml)
-        print(gpxxml)
     except:
         print('Terminating.', file = sys.stderr)
         sys.exit(1)
