@@ -17,7 +17,6 @@ sec3color = "#fae44a"   #yellow
 def get_property(properties, key, default='noname'):
     return properties.get(key) or properties.get(key.capitalize(), default)
 def process_linestring(geom, properties, gpx, circuit):
-    #print("Properties", properties, "id", properties["id"], "Name", properties["Name"])
     node = geom['coordinates']
     gpx_track = gpxpy.gpx.GPXTrack(name=properties["Name"])
     gpx.tracks.append(gpx_track)
@@ -27,7 +26,6 @@ def process_linestring(geom, properties, gpx, circuit):
     for coord in node:
         gpx_segment.points.append(gpxpy.gpx.GPXTrackPoint(coord[1],  coord[0]))
         cnt += 1
-    #print(circuit, "linestring", cnt, len(gpx.tracks))
 def process_point(geom, properties, custom_symbol, gpx, circuit):
     node = geom['coordinates']
     new_wpt = gpxpy.gpx.GPXWaypoint()
@@ -39,7 +37,6 @@ def process_point(geom, properties, custom_symbol, gpx, circuit):
         new_wpt.symbol = symbol
     new_wpt.latitude, new_wpt.longitude = node[1], node[0]
     gpx.waypoints.append(new_wpt)
-    #print(circuit, "point", new_wpt.name)
 def process_geometry(geom, properties, custom_symbol, gpx, circuit):
     geom_type = geom['type']
     if geom_type == 'LineString':
