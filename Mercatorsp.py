@@ -54,7 +54,8 @@ def parseGpx(gpxxml):
     for track in gpx.getElementsByTagName('trk'):
         name = track.getElementsByTagName('name')
         namestr = name[0].firstChild.nodeValue
-        print(namestr)
+        pl = namestr.find("Pit Lane")
+        print(namestr, pl)
         for trackseg in track.getElementsByTagName('trkseg'):
             trackSegData = []
             for point in trackseg.getElementsByTagName('trkpt'):
