@@ -19,7 +19,7 @@ def get_property(properties, key, default='noname'):
 def process_linestring(geom, properties, gpx, circuit):
     #print("Properties", properties, "id", properties["id"], "Name", properties["Name"])
     node = geom['coordinates']
-    gpx_track = gpxpy.gpx.GPXTrack(name=circuit)
+    gpx_track = gpxpy.gpx.GPXTrack(name=properties["Name"])
     gpx.tracks.append(gpx_track)
     gpx_segment = gpxpy.gpx.GPXTrackSegment()
     gpx_track.segments.append(gpx_segment)
