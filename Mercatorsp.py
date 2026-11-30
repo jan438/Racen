@@ -199,7 +199,15 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
             fp.write('" style="fill:none;stroke:blue"/>\n')
         fp.write('</g>\n')
     circularSegments, straightSegments = searchCircularSegments(pitData)
-    print("pit", straightSegments[0])
+    if len(straightSegments) > 0:
+        fp.write('<g>\n')
+        for segment in straightSegments:
+            fp.write('<path d="M')
+            for x, y in generateScaledSegment(segment, height, scale):
+                print(x, y)
+                fp.write(' {} {}'.format(x, y))
+            fp.write('" style="fill:none;stroke:blue"/>\n')
+        fp.write('</g>\n')
     fp.write('</svg>\n')
     fp.close()
 def GeoJSON_to_SVG(cx, circuit):
