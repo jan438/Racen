@@ -128,7 +128,13 @@ def moveProjectedData(trkData, pitData):
         for coord in segment:
             movedSegment.append((coord[0] - minX, coord[1] - minY))
         movedtrkData.append(movedSegment)
-    return movedtrkData, pitData, maxX - minX, maxY - minY
+    movedpitData = []
+    for segment in pitData:
+        movedSegment = []
+        for coord in segment:
+            movedSegment.append((coord[0] - minX, coord[1] - minY))
+        movedpitData.append(movedSegment)
+    return movedtrkData, movedpitData, maxX - minX, maxY - minY
 def searchCircularSegments(trkData):
     circularSegments = []
     straightSegments = []
