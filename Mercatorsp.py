@@ -110,7 +110,7 @@ def extentOfProjectedData(trkData):
             if coord[1] > maxY:
                 maxY = coord[1]
     return minX, maxX, minY, maxY
-def moveProjectedData(trkData):
+def moveProjectedData(trkData, pitData):
     minX, maxX, minY, maxY = extentOfProjectedData(trkData)
     movedtrkData = []
     for segment in trkData:
@@ -118,7 +118,7 @@ def moveProjectedData(trkData):
         for coord in segment:
             movedSegment.append((coord[0] - minX, coord[1] - minY))
         movedtrkData.append(movedSegment)
-    return movedtrkData, maxX - minX, maxY - minY
+    return movedtrkData, pitData, maxX - minX, maxY - minY
 def searchCircularSegments(trkData):
     circularSegments = []
     straightSegments = []
@@ -268,7 +268,7 @@ def GeoJSON_to_SVG(cx, circuit):
     origtrkData, origpitData, wptData = parseGpx(gpxxml)
     print("wptData", wptData[0][0], wptData[1][0], wptData[2][0], "len pit", len(origpitData[0]))
     trkData, pitData = calcProjection(origtrkData, origpitData)
-    trkData, width, height = moveProjectedData(trkData)
+    trkData, pitData, width, height = moveProjectedData(trkData, pitData)
     ind = nearestpoint(wptData, origtrkData[0])
     writeSvgTrk(trkData, pitData, width, height, circuit, ind)
     return
