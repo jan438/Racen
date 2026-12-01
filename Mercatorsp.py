@@ -82,14 +82,14 @@ def parseGpx(gpxxml):
         name = wpt.getElementsByTagName('name')[0].firstChild.data
         wptData.append((name, lon, lat))
     return trkData, pitData, wptData
-def calcProjection(trkData):
-    projectedData = []
+def calcProjection(trkData, pitData):
+    projectedtrkData = []
     for segment in trkData:
         projectedSegment = []
         for coord in segment:
             projectedSegment.append(mercatorProjection(coord))
-        projectedData.append(projectedSegment)
-    return projectedData
+        projectedtrkData.append(projectedSegment)
+    return projectedtrkData, pitData
 def extentOfProjectedData(trkData):
     minX = maxX = trkData[0][0][0]
     minY = maxY = trkData[0][0][1]
@@ -259,9 +259,9 @@ def GeoJSON_to_SVG(cx, circuit):
         properties = feature['properties']
         process_geometry(geom, properties, custom_symbol, gpx, circuit)
     gpxxml = gpx.to_xml()
-    origtrkData, pitData, wptData = parseGpx(gpxxml)
-    print("wptData", wptData[0][0], wptData[1][0], wptData[2][0], "len pit", len(pitData[0]))
-    trkData = calcProjection(origtrkData)
+    origtrkData, origpitData, wptData = parseGpx(gpxxml)
+    print("wptData", wptData[0][0], wptData[1][0], wptData[2][0], "len pit", len(origpitData[0]))
+    trkData, pitData = calcProjection(origtrkData, origpitData)
     trkData, width, height = moveProjectedData(trkData)
     ind = nearestpoint(wptData, origtrkData[0])
     writeSvgTrk(trkData, pitData, width, height, circuit, ind)
