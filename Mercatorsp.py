@@ -89,7 +89,13 @@ def calcProjection(trkData, pitData):
         for coord in segment:
             projectedSegment.append(mercatorProjection(coord))
         projectedtrkData.append(projectedSegment)
-    return projectedtrkData, pitData
+    projectedpitData = []
+    for segment in pitData:
+        projectedSegment = []
+        for coord in segment:
+            projectedSegment.append(mercatorProjection(coord))
+        projectedpitData.append(projectedSegment)
+    return projectedtrkData, projectedpitData
 def extentOfProjectedData(trkData):
     minX = maxX = trkData[0][0][0]
     minY = maxY = trkData[0][0][1]
