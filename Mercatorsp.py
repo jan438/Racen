@@ -96,7 +96,7 @@ def calcProjection(trkData, pitData):
             projectedSegment.append(mercatorProjection(coord))
         projectedpitData.append(projectedSegment)
     return projectedtrkData, projectedpitData
-def extentOfProjectedData(trkData):
+def extentOfProjectedData(trkData, pitData):
     minX = maxX = trkData[0][0][0]
     minY = maxY = trkData[0][0][1]
     for segment in trkData:
@@ -109,9 +109,19 @@ def extentOfProjectedData(trkData):
                 minY = coord[1]
             if coord[1] > maxY:
                 maxY = coord[1]
+    for segment in pitData:
+        for coord in segment:
+            if coord[0] < minX:
+                minX = coord[0]
+            if coord[0] > maxX:
+                maxX = coord[0]
+            if coord[1] < minY:
+                minY = coord[1]
+            if coord[1] > maxY:
+                maxY = coord[1]
     return minX, maxX, minY, maxY
 def moveProjectedData(trkData, pitData):
-    minX, maxX, minY, maxY = extentOfProjectedData(trkData)
+    minX, maxX, minY, maxY = extentOfProjectedData(trkData, pitData)
     movedtrkData = []
     for segment in trkData:
         movedSegment = []
