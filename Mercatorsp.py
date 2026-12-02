@@ -190,6 +190,10 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
     if len(circularSegments) > 0:
         fp.write('<g>\n')
         for segment in circularSegments:
+            fp.write('<path d="M')
+            for x, y in generateScaledSegment(segment, height, scale):
+                fp.write(' {} {}'.format(x, y))
+            fp.write('" style="fill:white;stroke:none"/>\n')
             if circuit =="be-1925":
                 # 31 154 105 1s0;21;02
                 sector2 = segment[ind[0]:ind[2]+1]
