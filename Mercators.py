@@ -178,7 +178,7 @@ def writeSvgTrk(trkData, width, height, circuit, ind):
                     fp.write(' {} {}'.format(x, y))
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
             if circuit =="mx-1962":
-                # 68 102 24 1s2;20;01
+                # 68 102 24
                 sector3 = segment[ind[0]:ind[1]+1]
                 sector1e = segment[:ind[2]+1]
                 sector1b = segment[ind[1]:]
