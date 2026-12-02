@@ -196,7 +196,7 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
                 fp.write(' {} {}'.format(x, y))
             fp.write('" style="fill:url(#gradient1);stroke:none"/>\n')
             if circuit =="ae-2009":
-                # 72 134 27 1s0;20;01
+                # 72 134 27
                 sector1e = segment[:ind[0]+1]
                 sector1b = segment[ind[1]:]
                 sector2 = segment[ind[2]:ind[0]+1]
@@ -240,7 +240,7 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
                     fp.write(' {} {}'.format(x, y))
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
             if circuit =="au-1953":
-                # 147 45 93 0s1;20;12
+                # 147 45 93
                 sector1e = segment[:ind[1]+1]
                 sector1b = segment[ind[0]:]
                 sector2 = segment[ind[1]:ind[2]+1]
@@ -262,7 +262,7 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
                     fp.write(' {} {}'.format(x, y))
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
             if circuit =="be-1925":
-                # 31 154 105 1s0;21;02
+                # 31 154 105
                 sector2 = segment[ind[0]:ind[2]+1]
                 sector1e = segment[:ind[0]+1]
                 sector1b = segment[ind[1]:]
