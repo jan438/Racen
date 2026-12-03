@@ -542,9 +542,9 @@
                 ]
             }
         },
-        {
-            "type": "Feature",
-            "properties": null,
+        {"type": "Feature", "properties":
+         { "id": "br-ss-pit", "country": "Great Britain", "location": "Silverstone", "Name": "Silverstone Circuit Pit Lane"
+         },
             "geometry": {
                 "type": "LineString",
                 "coordinates": [
