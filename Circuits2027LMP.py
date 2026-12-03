@@ -75,12 +75,10 @@ renderPDF.draw(drawing, my_canvas, 100, 800)
 for i in range(count):
     if i == 11 or i == 13:
         col = col + 3
-    if i == 12:
-       break
     circuit_x = left_margin + col * colwidth
     circuit_y = bottom_margin + row * rowheight
-    circuitdrawing = scaleSVG("SVG/" + circuitsdata[i][1] + "p.svg", circuitscale)
-    renderPDF.draw(circuitdrawing, my_canvas, circuit_x + (colwidth - circuitdrawing.width) / 2, circuit_y + (rowheight - circuitdrawing.height) / 2 + 8)
+    #circuitdrawing = scaleSVG("SVG/" + circuitsdata[i][1] + "p.svg", circuitscale)
+    #renderPDF.draw(circuitdrawing, my_canvas, circuit_x + (colwidth - circuitdrawing.width) / 2, circuit_y + (rowheight - circuitdrawing.height) / 2 + 8)
     my_canvas.setFont(cirfont, 9)
     my_canvas.setFillColorRGB(255,170,0)
     displayname = circuitsdata[i][24]
