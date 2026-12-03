@@ -4,23 +4,6 @@
     "features": [
         {
             "type": "Feature",
-            "properties": null,
-            "geometry": {
-                "type": "LineString",
-                "coordinates": [
-                    [
-                        -3.62185333263,
-                        40.46543744736
-                    ],
-                    [
-                        -3.61214347672,
-                        40.46683397326
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
             "properties": {
                 "f1": "startfinish"
             },
@@ -556,6 +539,23 @@
                 "coordinates": [
                     -3.62261311307,
                     40.47379082307
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": null,
+            "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                    [
+                        -3.62185333263,
+                        40.46543744736
+                    ],
+                    [
+                        -3.61214347672,
+                        40.46683397326
+                    ]
                 ]
             }
         }
