@@ -77,7 +77,7 @@ for i in range(count):
         col = col + 3
     circuit_x = left_margin + col * colwidth
     circuit_y = bottom_margin + row * rowheight
-    if i < 4 or i > 20:
+    if i < 6 or i > 17:
         circuitdrawing = scaleSVG("SVG/" + circuitsdata[i][1] + "p.svg", circuitscale)
         renderPDF.draw(circuitdrawing, my_canvas, circuit_x + (colwidth - circuitdrawing.width) / 2, circuit_y + (rowheight - circuitdrawing.height) / 2 + 8)
     my_canvas.setFont(cirfont, 9)
