@@ -75,7 +75,7 @@ renderPDF.draw(drawing, my_canvas, 100, 800)
 for i in range(count):
     if i == 11 or i == 13:
         col = col + 3
-    if i == 2:
+    if i == 5:
        break
     circuit_x = left_margin + col * colwidth
     circuit_y = bottom_margin + row * rowheight
