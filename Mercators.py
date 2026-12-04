@@ -133,6 +133,7 @@ def writeSvgTrk(trkData, width, height, circuit, ind):
               'viewBox="0 0 {width} {height}">\n').format(unit = unit,
                                                           width = width * scale,
                                                           height = height * scale))
+    fp.write(f'<defs><linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#000000" /><stop offset="100%" stop-color="#6d6d6d" /></linearGradient></defs>"\n')                                                        
     circularSegments, straightSegments = searchCircularSegments(trkData)
     realCircularSegments = []
     singlePoints = []
@@ -155,6 +156,10 @@ def writeSvgTrk(trkData, width, height, circuit, ind):
     if len(circularSegments) > 0:
         fp.write('<g>\n')
         for segment in circularSegments:
+            fp.write('<path d="M')
+            for x, y in generateScaledSegment(segment, height, scale):
+                fp.write(' {} {}'.format(x, y))
+            fp.write('" style="fill:url(#gradient1);stroke:none"/>\n')
             if circuit =="sg-2008":
                 # 85 35 1 0s2;10;21
                 sector1e = segment[ind[0]:]
