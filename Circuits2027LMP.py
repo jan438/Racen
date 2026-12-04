@@ -41,6 +41,13 @@ def scaleSVG(svgfile, scaling_factor):
     drawing.height = drawing.height * scaling_y
     drawing.scale(scaling_x, scaling_y)
     return drawing
+    
+def placeSVG(svgfile):
+    svg_root = load_svg_file(svgfile)
+    svgRenderer = SvgRenderer(svgfile)
+    drawing = svgRenderer.render(svg_root)
+    print(svgfile, round(drawing.width, 2), round(drawing.height, 2))
+    return
 
 if sys.platform[0] == 'l':
     path = '/home/jan/git/Racen'
@@ -77,6 +84,7 @@ for i in range(count):
         col = col + 3
     circuit_x = left_margin + col * colwidth
     circuit_y = bottom_margin + row * rowheight
+    placeSVG("SVG/" + circuitsdata[i][1] + "p.svg")
     circuitdrawing = scaleSVG("SVG/" + circuitsdata[i][1] + "p.svg", circuitscale)
     renderPDF.draw(circuitdrawing, my_canvas, circuit_x + (colwidth - circuitdrawing.width) / 2, circuit_y + (rowheight - circuitdrawing.height) / 2 + 8)
     my_canvas.setFont(cirfont, 9)
