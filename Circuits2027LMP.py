@@ -47,11 +47,12 @@ def placeSVG(svgfile):
     svg_root = load_svg_file(svgfile)
     svgRenderer = SvgRenderer(svgfile)
     drawing = svgRenderer.render(svg_root)
-    aspect = float(drawing.height) / float(drawing.width)
     if drawing.width > drawing.height:
+        aspect = float(drawing.height) / float(drawing.width)
         w = norm
         h = norm * aspect
     else:
+        aspect = float(drawing.height) / float(drawing.width)
         w = norm * aspect
         h = norm
     print(svgfile, round(drawing.width, 2), round(drawing.height, 2), round(aspect, 2), round(w, 2), round(h, 2))
