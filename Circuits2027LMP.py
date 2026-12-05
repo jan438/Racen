@@ -43,7 +43,6 @@ def scaleSVG(svgfile, scaling_factor):
     return drawing
     
 def placeSVG(svgfile):
-    norm = 100.0
     svg_root = load_svg_file(svgfile)
     svgRenderer = SvgRenderer(svgfile)
     drawing = svgRenderer.render(svg_root)
@@ -52,13 +51,8 @@ def placeSVG(svgfile):
     scaling_y = scaling_factor
     if drawing.width > drawing.height:
         aspect = float(drawing.height) / float(drawing.width)
-        w = norm
-        h = norm * aspect
     else:
         aspect = float(drawing.width) / float(drawing.height)
-        w = norm * aspect
-        h = norm
-    print(svgfile, round(drawing.width, 2), round(drawing.height, 2), round(aspect, 2), round(w, 2), round(h, 2))
     drawing.width = drawing.minWidth() * scaling_x
     drawing.height = drawing.height * scaling_y
     drawing.scale(scaling_x, scaling_y)
