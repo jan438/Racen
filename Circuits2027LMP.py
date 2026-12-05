@@ -93,8 +93,7 @@ for i in range(count):
         col = col + 3
     circuit_x = left_margin + col * colwidth
     circuit_y = bottom_margin + row * rowheight
-    drawing = placeSVG("SVG/" + circuitsdata[i][1] + "p.svg")
-    circuitdrawing = scaleSVG("SVG/" + circuitsdata[i][1] + "p.svg", circuitscale)
+    circuitdrawing = placeSVG("SVG/" + circuitsdata[i][1] + "p.svg")
     renderPDF.draw(circuitdrawing, my_canvas, circuit_x + (colwidth - circuitdrawing.width) / 2, circuit_y + (rowheight - circuitdrawing.height) / 2 + 8)
     my_canvas.setFont(cirfont, 9)
     my_canvas.setFillColorRGB(255,170,0)
