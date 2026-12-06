@@ -24,6 +24,7 @@ worldmapscale = 0.6
 worldmap_x = 118
 worldmap_y = 285
 locationscale = 0.017
+turnscale = 0.02
 cirfont = "LiberationSerif"
 left_padding = 0
 bottom_padding = 0
@@ -129,6 +130,10 @@ for i in range(count):
         locationdrawing = scalecolorSVG("SVG/pinlocation.svg", locationscale, circuitcolors[i])
         locationdrawing.rotate(rot)
         renderPDF.draw(locationdrawing, my_canvas, worldlocx, worldlocy)
+    if circuitsdata[i][9] == "a":
+        renderPDF.draw(scalecolorSVG("SVG/turnleft.svg", turnscale, circuitcolors[i]), my_canvas, circuit_x +  (colwidth - namewidth) / 2 - 15, circuit_y)
+    else:
+        renderPDF.draw(scalecolorSVG("SVG/turnright.svg", turnscale, circuitcolors[i]), my_canvas, circuit_x + (colwidth - namewidth) / 2 - 15, circuit_y)   
     col += 1
     if col == colcount:
         row = row - 1
