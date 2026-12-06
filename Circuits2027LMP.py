@@ -107,6 +107,9 @@ my_canvas.setFillColorRGB(255,170,0)
 renderPDF.draw(scaleSVG("SVG/world-map.svg", worldmapscale), my_canvas, worldmap_x, worldmap_y)
 drawing = svg2rlg('SVG/F1.svg')
 renderPDF.draw(drawing, my_canvas, 100, 800)
+my_canvas.setFillColorRGB(255, 255, 255)
+my_canvas.setFont(cirfont, 25)
+my_canvas.drawString(100, 775, "2027 Circuits")
 for i in range(count):
     if i == 11 or i == 13:
         col = col + 3
