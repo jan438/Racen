@@ -23,6 +23,7 @@ circuitscale = 0.08
 worldmapscale = 0.6
 worldmap_x = 118
 worldmap_y = 285
+locationscale = 0.017
 cirfont = "LiberationSerif"
 left_padding = 0
 bottom_padding = 0
@@ -30,6 +31,10 @@ A4_height = A4[1]
 A4_width = A4[0]
 width = A4_width
 height = A4_height
+
+circuitcolors = ["#fcff5d","#7dfc00","#0ec434","#228c68","#8ad8e8","#235b54","#29bdab","#3998f5",
+"#277da7","#3750db","#f22020","#991919","#ffcba5","#e68f66","#c56133","#c3a5b4","#632819","#ffc413",
+"#f47a22","#2f2aa0","#b732cc","#772b9d","#f07cab","#d30b94","#96341c","#946aa2","#5d4c86"]
 
 def scaleSVG(svgfile, scaling_factor):
     svg_root = load_svg_file(svgfile)
@@ -55,6 +60,18 @@ def placeSVG(svgfile):
     else:
         scaling_y = (max_height / float(drawing.height)) * scaling_factor
         scaling_x = scaling_y
+    drawing.width = drawing.minWidth() * scaling_x
+    drawing.height = drawing.height * scaling_y
+    drawing.scale(scaling_x, scaling_y)
+    return drawing
+    
+def scalecolorSVG(svgfile, scaling_factor, color):
+    svg_root = load_svg_file(svgfile)
+    svg_root.set("fill", color)
+    svgRenderer = SvgRenderer(svgfile)
+    drawing = svgRenderer.render(svg_root)
+    scaling_x = scaling_factor
+    scaling_y = scaling_factor
     drawing.width = drawing.minWidth() * scaling_x
     drawing.height = drawing.height * scaling_y
     drawing.scale(scaling_x, scaling_y)
@@ -102,6 +119,13 @@ for i in range(count):
     displayname = circuitsdata[i][24]
     namewidth = pdfmetrics.stringWidth(displayname, cirfont, 9)
     my_canvas.drawString(circuit_x + (colwidth - namewidth) / 2, circuit_y, displayname)
+    worldlocx = worldmap_x + float(circuitsdata[i][3])
+    worldlocy = worldmap_y + float(circuitsdata[i][4])
+    if worldlocx > worldmap_x:
+        rot = float(circuitsdata[i][2])
+        locationdrawing = scalecolorSVG("SVG/pinlocation.svg", locationscale, circuitcolors[i])
+        locationdrawing.rotate(rot)
+        renderPDF.draw(locationdrawing, my_canvas, worldlocx, worldlocy)
     col += 1
     if col == colcount:
         row = row - 1
