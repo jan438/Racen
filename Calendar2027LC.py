@@ -114,6 +114,17 @@ def scaleSVG(svgfile, scaling_factor):
     drawing.height = drawing.height * scaling_y
     drawing.scale(scaling_x, scaling_y)
     return drawing
+def placeSVG(svgfile):
+    svg_root = load_svg_file(svgfile)
+    svgRenderer = SvgRenderer(svgfile)
+    drawing = svgRenderer.render(svg_root)
+    scaling_factor = 0.01
+    scaling_x = scaling_factor
+    scaling_y = scaling_factor
+    drawing.width = drawing.minWidth() * scaling_x
+    drawing.height = drawing.height * scaling_y
+    drawing.scale(scaling_x, scaling_y)
+    return drawing
 def lookupcircuit(state):
     cx = -1
     for j in range(len(circuitsdata)):
@@ -257,7 +268,7 @@ for i in range(len(raceevents)):
         renderPDF.draw(caldrawing, my_canvas, col * colwidth + leftmargin + calx, (row - 1) * rowheight + bottommargin + caly)
         drawing = scaleSVG('Clocks/1530om.svg', clockscale)
         renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin + 2, (row - 1) * rowheight + bottommargin + caly - 27.5)
-        drawing = scaleSVG('SVG/' + circuitsdata[cx][1] + 'x.svg', circuitscale)
+        drawing = placeSVG('SVG/' + circuitsdata[cx][1] + 'x.svg')
         renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin + locx + cirx, (row - 1) * rowheight + bottommargin + locy + ciry)
         my_canvas.setFont(calfont, 20)
         my_canvas.setFillColor(HexColor("#000000"))
