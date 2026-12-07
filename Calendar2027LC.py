@@ -118,7 +118,7 @@ def placeSVG(svgfile):
     svg_root = load_svg_file(svgfile)
     svgRenderer = SvgRenderer(svgfile)
     drawing = svgRenderer.render(svg_root)
-    scaling_factor = 0.01
+    scaling_factor = 0.02
     scaling_x = scaling_factor
     scaling_y = scaling_factor
     drawing.width = drawing.minWidth() * scaling_x
