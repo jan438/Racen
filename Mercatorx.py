@@ -13,6 +13,8 @@ from geopy.distance import great_circle
 sec1color = "#db4a25"   #red
 sec2color = "#58fdff"   #blue
 sec3color = "#fae44a"   #yellow
+silverhead = '#4b6777'
+rustedgold = '#ce9e62'
 
 def get_property(properties, key, default='noname'):
     return properties.get(key) or properties.get(key.capitalize(), default)
@@ -133,6 +135,7 @@ def writeSvgTrk(trkData, width, height, circuit):
               'viewBox="0 0 {width} {height}">\n').format(unit = unit,
                                                           width = width * scale,
                                                           height = height * scale))
+    fp.write(f'<defs><radialGradient id="grad1" cx="{cx}%" cy="{cy}%" r="7%"><stop offset="0%" stop-color="{rustedgold}" /><stop offset="100%" stop-color="{silverhead}" /></radialGradient></defs>')
     circularSegments, straightSegments = searchCircularSegments(trkData)
     realCircularSegments = []
     singlePoints = []
@@ -257,7 +260,8 @@ with open(file_to_open, 'r') as file:
 for i in range(len(circuitsdata)):
     if circuitsdata[i][1] == "tr-2005":
     #if True:
-        cx = i
-        print(cx, "GPX_to_SVG", circuitsdata[cx][1])
-        GeoJSON_to_SVG(cx, circuitsdata[cx][1])
+        print(i, "GPX_to_SVG", circuitsdata[i][1])
+        cx = int(circuitsdata[i][32])
+        cy = int(circuitsdata[i][33])
+        GeoJSON_to_SVG(cx, circuitsdata[i][1])
 key = input("Wait")
