@@ -118,7 +118,7 @@ def placeSVG(svgfile):
     svg_root = load_svg_file(svgfile)
     svgRenderer = SvgRenderer(svgfile)
     drawing = svgRenderer.render(svg_root)
-    scaling_factor = float(0.04)
+    scaling_factor = float(0.02)
     max_width = float(2025.63)
     max_height = float(2250.0)
     if drawing.width > drawing.height:
