@@ -232,9 +232,6 @@ for i in range(len(raceevents)):
     partindex = summary.find(" (")
     event = summary[:partindex]
     if event == "Sprint":
-        my_canvas.setFont(calfont, 12)
-        my_canvas.setFillColor(HexColor("#ffffff"))
-        my_canvas.drawString(col * colwidth + leftmargin + 15, (row - 1) * rowheight + bottommargin + sprinty, str(raceevent.day) + " " + raceevent.starttime[9:11] + ":" + raceevent.starttime[12:14])
         drawing = scaleSVG('SVG/sprint.svg', sprintscale)
         renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin, (row - 1) * rowheight + bottommargin + sprinty)
     elif event == "Race":
