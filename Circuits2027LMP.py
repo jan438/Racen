@@ -53,7 +53,7 @@ def placeSVG(svgfile):
     svg_root = load_svg_file(svgfile)
     svgRenderer = SvgRenderer(svgfile)
     drawing = svgRenderer.render(svg_root)
-    scaling_factor = float(0.045)
+    scaling_factor = float(0.04)
     max_width = float(2025.63)
     max_height = float(2250.0)
     if drawing.width > drawing.height:
@@ -120,7 +120,7 @@ for i in range(count):
     altitudedrawing = scaleSVG("SVG/" + circuitsdata[i][1] + "A.svg", altitudescale)
     renderPDF.draw(altitudedrawing, my_canvas, circuit_x + 0, circuit_y + 20)
     circuitdrawing = placeSVG("SVG/" + circuitsdata[i][1] + "p.svg")
-    renderPDF.draw(circuitdrawing, my_canvas, circuit_x + (colwidth - circuitdrawing.width) / 2, circuit_y + (rowheight - circuitdrawing.height) / 2)
+    renderPDF.draw(circuitdrawing, my_canvas, circuit_x + (colwidth - circuitdrawing.width) / 2, circuit_y + (rowheight - circuitdrawing.height) / 2 + 10)
     my_canvas.setFont(cirfont, 9)
     my_canvas.setFillColorRGB(255,170,0)
     displayname = circuitsdata[i][24]
