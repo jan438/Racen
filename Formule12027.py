@@ -25,8 +25,8 @@ def processreport():
         inputpdf = open("PDF/Calendar2027" + version + ".pdf", "rb")
         merger.append(inputpdf)
         inputpdf.close()
-    if os.path.isfile("PDF/Circuits2027LM.pdf"):
-        inputpdf = open("PDF/Circuits2027LM.pdf", "rb")
+    if os.path.isfile("PDF/Circuits2027LMP.pdf"):
+        inputpdf = open("PDF/Circuits2027LMP.pdf", "rb")
         merger.append(inputpdf)
         inputpdf.close()
     if os.path.isfile("PDF/Teams2027.pdf"):
