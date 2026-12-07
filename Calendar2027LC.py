@@ -257,7 +257,7 @@ for i in range(len(raceevents)):
         renderPDF.draw(caldrawing, my_canvas, col * colwidth + leftmargin + calx, (row - 1) * rowheight + bottommargin + caly)
         drawing = scaleSVG('Clocks/1530om.svg', clockscale)
         renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin + 2, (row - 1) * rowheight + bottommargin + caly - 27.5)
-        drawing = scaleSVG('SVG/' + circuitsdata[cx][0] + 'LC.svg', circuitscale)
+        drawing = scaleSVG('SVG/' + circuitsdata[cx][1] + 'x.svg', circuitscale)
         renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin + locx + cirx, (row - 1) * rowheight + bottommargin + locy + ciry)
         my_canvas.setFont(calfont, 20)
         my_canvas.setFillColor(HexColor("#000000"))
