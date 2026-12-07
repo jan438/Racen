@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 from svglib.svglib import svg2rlg, load_svg_file, SvgRenderer
 
 circuitscale = 0.08
+altitudescale = 0.15
 worldmapscale = 0.6
 worldmap_x = 118
 worldmap_y = 285
@@ -116,6 +117,8 @@ for i in range(count):
         col = col + 3
     circuit_x = left_margin + col * colwidth
     circuit_y = bottom_margin + row * rowheight
+    altitudedrawing = scaleSVG("SVG/" + circuitsdata[i][1] + "A.svg", altitudescale)
+    renderPDF.draw(altitudedrawing, my_canvas, circuit_x + 0, circuit_y + 20)
     circuitdrawing = placeSVG("SVG/" + circuitsdata[i][1] + "p.svg")
     renderPDF.draw(circuitdrawing, my_canvas, circuit_x + (colwidth - circuitdrawing.width) / 2, circuit_y + (rowheight - circuitdrawing.height) / 2)
     my_canvas.setFont(cirfont, 9)
