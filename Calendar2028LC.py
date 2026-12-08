@@ -178,7 +178,8 @@ for i in range(len(alleventslines)):
         endtime = 0
         month = 0
     if dtstarteventpos == 0:
-        eventdtstartstr = alleventslines[i][8:]
+        eventdtstartstr = alleventslines[i][30:]
+        print(eventdtstartstr)
         datevaluepos = alleventslines[i].find("VALUE=DATE:")
         if datevaluepos == 8:
             eventdtstartstr = alleventslines[i][19:]
