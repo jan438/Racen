@@ -297,7 +297,7 @@ for i in range(len(raceevents)):
         my_canvas.setFillColor(HexColor('#ffffff'))
         monthstr = monthnames[raceevent.month - 1]
         monthwidth = pdfmetrics.stringWidth(monthstr, calfont, 15)
-        my_canvas.drawString(col * colwidth + leftmargin + calx + (caldrawing.width - monthwidth) / 2, (row - 1) * rowheight + bottommargin + caly + 28, monthstr)
+        my_canvas.drawString(col * colwidth + leftmargin + calx + (caldrawing.width - monthwidth) / 2, (row - 1) * rowheight + bottommargin + caly + 29, monthstr)
         col += 1
         if col == 4:
             col = 0
