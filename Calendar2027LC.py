@@ -236,6 +236,8 @@ sprintscale = 0.02
 calx = -5
 caly = 49
 sprinty = 90
+dustyred = "#c1432e"
+rustedgold = "#ce9e62"
 
 drawing = svg2rlg('SVG/F1.svg')
 renderPDF.draw(drawing, my_canvas, 100, 800)
