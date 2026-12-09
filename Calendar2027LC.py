@@ -287,14 +287,14 @@ for i in range(len(raceevents)):
         daystr = str(raceevent.day)
         daywidth = pdfmetrics.stringWidth(daystr, calfont, 20)
         if len(daystr) == 1:
-             my_canvas.drawString(col * colwidth + leftmargin + calx + (caldrawing.width - daywidth) / 2, (row - 1) * rowheight + bottommargin + caly + 5, daystr)
+             my_canvas.drawString(col * colwidth + leftmargin + calx + (caldrawing.width - daywidth) / 2, (row - 1) * rowheight + bottommargin + caly + 8, daystr)
         if len(daystr) == 2:
-             my_canvas.drawString(col * colwidth + leftmargin + calx + (caldrawing.width - daywidth) / 2, (row - 1) * rowheight + bottommargin + caly + 5, daystr)
+             my_canvas.drawString(col * colwidth + leftmargin + calx + (caldrawing.width - daywidth) / 2, (row - 1) * rowheight + bottommargin + caly + 8, daystr)
         my_canvas.setFont(calfont, 15)
         my_canvas.setFillColor(HexColor('#000000'))
         monthstr = monthnames[raceevent.month - 1]
         monthwidth = pdfmetrics.stringWidth(monthstr, calfont, 15)
-        my_canvas.drawString(col * colwidth + leftmargin + calx + (caldrawing.width - monthwidth) / 2, (row - 1) * rowheight + bottommargin + caly + 25, monthstr)
+        my_canvas.drawString(col * colwidth + leftmargin + calx + (caldrawing.width - monthwidth) / 2, (row - 1) * rowheight + bottommargin + caly + 28, monthstr)
         col += 1
         if col == 4:
             col = 0
