@@ -233,7 +233,7 @@ calscale = 0.065
 clockscale = 0.6
 circuitscale = 0.1
 sprintscale = 0.02
-calx = 0
+calx = -2
 caly = 49
 sprinty = 90
 
