@@ -229,12 +229,12 @@ eventheight = (height - bottommargin - headerheight) / 6
 colwidth = eventwidth
 rowheight = eventheight
 flagscale = 1.0
-calscale = 0.06
+calscale = 0.065
 clockscale = 0.6
 circuitscale = 0.1
 sprintscale = 0.02
 calx = 0
-caly = 50
+caly = 49
 sprinty = 90
 
 drawing = svg2rlg('SVG/F1.svg')
@@ -294,7 +294,7 @@ for i in range(len(raceevents)):
         my_canvas.setFillColor(HexColor('#000000'))
         monthstr = monthnames[raceevent.month - 1]
         monthwidth = pdfmetrics.stringWidth(monthstr, calfont, 15)
-        my_canvas.drawString(col * colwidth + leftmargin + calx + (caldrawing.width - monthwidth) / 2, (row - 1) * rowheight + bottommargin + caly + 22, monthstr)
+        my_canvas.drawString(col * colwidth + leftmargin + calx + (caldrawing.width - monthwidth) / 2, (row - 1) * rowheight + bottommargin + caly + 25, monthstr)
         col += 1
         if col == 4:
             col = 0
