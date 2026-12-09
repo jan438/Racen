@@ -279,7 +279,7 @@ for i in range(len(raceevents)):
         startevent = strhour + strminute
         print(startevent)
         drawing = scaleSVG('Clocks/' + startevent + 'om.svg', clockscale)
-        renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin + 2, (row - 1) * rowheight + bottommargin + caly - 27.5)
+        renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin + 2, (row - 1) * rowheight + bottommargin + caly - 27.0)
         drawing = placeSVG('SVG/' + circuitsdata[cx][1] + 'x.svg')
         renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin + locx + cirx, (row - 1) * rowheight + bottommargin + locy + ciry)
         my_canvas.setFont(calfont, 20)
