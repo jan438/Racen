@@ -238,6 +238,7 @@ caly = 49
 sprinty = 90
 dustyred = "#c1432e"
 rustedgold = "#ce9e62"
+silverhead = '#4b6777'
 
 drawing = svg2rlg('SVG/F1.svg')
 renderPDF.draw(drawing, my_canvas, 100, 800)
@@ -285,7 +286,7 @@ for i in range(len(raceevents)):
         drawing = placeSVG('SVG/' + circuitsdata[cx][1] + 'x.svg')
         renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin + locx + cirx, (row - 1) * rowheight + bottommargin + locy + ciry)
         my_canvas.setFont(calfont, 20)
-        my_canvas.setFillColor(HexColor("#000000"))
+        my_canvas.setFillColor(HexColor(silverhead))
         daystr = str(raceevent.day)
         daywidth = pdfmetrics.stringWidth(daystr, calfont, 20)
         if len(daystr) == 1:
