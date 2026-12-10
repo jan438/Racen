@@ -179,7 +179,6 @@ for i in range(len(alleventslines)):
         month = 0
     if dtstarteventpos == 0:
         eventdtstartstr = alleventslines[i][30:]
-        print(eventdtstartstr)
         datevaluepos = alleventslines[i].find("VALUE=DATE:")
         if datevaluepos == 8:
             eventdtstartstr = alleventslines[i][19:]
@@ -283,7 +282,6 @@ for i in range(len(raceevents)):
         strhour = "{:02d}".format(hour)
         strminute = "{:02d}".format(minute)
         startevent = strhour + strminute
-        print(startevent)
         drawing = scaleSVG('Clocks/' + startevent + 'om.svg', clockscale)
         renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin + 2, (row - 1) * rowheight + bottommargin + caly - 27.0)
         drawing = placeSVG('SVG/' + circuitsdata[cx][1] + 'x.svg')
