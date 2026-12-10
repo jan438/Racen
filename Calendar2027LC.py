@@ -248,6 +248,8 @@ my_canvas.drawString(100, 775, "2027 Calendar " + version)
 row = 6
 col = 0
 for i in range(len(raceevents)):
+    my_canvas.setStrokeColor(white)
+    my_canvas.rect(leftmargin + col * colwidth, (row - 1) * rowheight + bottommargin, colwidth, rowheight, stroke=1, fill=0)
     raceevent = raceevents[i]
     summary = raceevents[i].summary
     partindex = summary.find(" (")
@@ -302,7 +304,5 @@ for i in range(len(raceevents)):
         if col == 4:
             col = 0
             row = row - 1
-    my_canvas.setStrokeColor(white)
-    my_canvas.rect(leftmargin + col * colwidth, (row - 1) * rowheight + bottommargin, colwidth, rowheight, stroke=1, fill=0)
 my_canvas.save()
 key = input("Wait")
