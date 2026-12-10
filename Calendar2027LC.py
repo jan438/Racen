@@ -234,6 +234,7 @@ circuitscale = 0.1
 sprintscale = 0.02
 calx = -2.0
 caly = 49
+sprintx = 3
 sprinty = 90
 dustyred = "#c1432e"
 rustedgold = "#ce9e62"
@@ -256,7 +257,7 @@ for i in range(len(raceevents)):
     event = summary[:partindex]
     if event == "Sprint":
         drawing = scaleSVG('SVG/sprint.svg', sprintscale)
-        renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin, (row - 1) * rowheight + bottommargin + sprinty)
+        renderPDF.draw(drawing, my_canvas, col * colwidth + leftmargin + sprintx, (row - 1) * rowheight + bottommargin + sprinty)
     elif event == "Race":
         my_canvas.setFont(calfont, 12)
         my_canvas.setFillColor(HexColor("#ffffff"))
