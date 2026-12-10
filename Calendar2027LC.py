@@ -248,6 +248,7 @@ my_canvas.drawString(100, 775, "2027 Calendar " + version)
 row = 6
 col = 0
 for i in range(len(raceevents)):
+    my_canvas.setLineWidth(0.5)
     my_canvas.setStrokeColor(HexColor(rustedgold))
     my_canvas.rect(leftmargin + col * colwidth, (row - 1) * rowheight + bottommargin, colwidth, rowheight, stroke=1, fill=0)
     raceevent = raceevents[i]
