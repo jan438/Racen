@@ -302,6 +302,7 @@ for i in range(len(raceevents)):
         if col == 4:
             col = 0
             row = row - 1
+    my_canvas.setStrokeColor(white)
     my_canvas.rect(leftmargin + col * colwidth, (row - 1) * rowheight + bottommargin, colwidth, rowheight, stroke=1, fill=0)
 my_canvas.save()
 key = input("Wait")
