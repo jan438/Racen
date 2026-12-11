@@ -223,7 +223,7 @@ if __name__ == "__main__":
             resp = lookuphighs(selectedcoords)
             print('Response HTTP Status Code: {status_code}'.format(status_code=resp.status_code))
             if resp.status_code == 200:
-                print("200")
+                highslows = resp.content
             jsonfile = circuitsdata[i][1]
             sfindex = int(circuitsdata[i][12])
             coordinates = readjson(jsonfile, sfindex)
