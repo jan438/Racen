@@ -88,7 +88,7 @@ def max_dif_altitude():
     print("maxdifa", maxdifa)
     return maxdifa
 
-def path_to_svg(jsonfile, coords, maxdifa):
+def path_to_svg(circuitname, coords, maxdifa):
     mina = math.inf
     maxa = -math.inf
     maxal = -1
@@ -139,7 +139,7 @@ def path_to_svg(jsonfile, coords, maxdifa):
     if alt2 == mina:
         minal = sl  
     path_data += f" L {sl} {a2}"
-    dwg = svgwrite.Drawing('SVG/' + jsonfile + 'A.svg', size=(f'950px', '20px'))
+    dwg = svgwrite.Drawing('SVG/' + circuitname + 'A.svg', size=(f'950px', '20px'))
     path = dwg.path(d=path_data, fill="none", stroke='#00aa00', stroke_width=10)
     dwg.add(path)
     maxa = round(maxa)
