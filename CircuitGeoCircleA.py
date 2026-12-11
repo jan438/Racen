@@ -166,7 +166,7 @@ def path_to_svg(jsonfile, coords, maxdifa):
 def readgeojsonfile(geojsonfile, min, max):
     index = 0
     selectioncoords = []
-    with open("Data/" + geojsonfile + ".geojson", 'r') as file:
+    with open("GeoJSON/" + geojsonfile + "s.geojson", 'r') as file:
         geojson_data = geojson.load(file)
     features = geojson_data['features']
     print("Count features", len(features))
