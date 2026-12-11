@@ -164,10 +164,10 @@ def path_to_svg(jsonfile, coords, maxdifa):
     dwg.save()
     return [gcircle]
    
-def readgeojsonfile(geojsonfile, min, max):
+def readgeojsonfile(circuitname, min, max):
     index = 0
     selectioncoords = []
-    with open("GeoJSON/" + geojsonfile + "s.geojson", 'r') as file:
+    with open("GeoJSON/" + circuitname + "s.geojson", 'r') as file:
         geojson_data = geojson.load(file)
     features = geojson_data['features']
     print("Count features", len(features))
@@ -178,7 +178,7 @@ def readgeojsonfile(geojsonfile, min, max):
             coordinates = geometry["coordinates"]
             coords = [coordinates]
             for linestring in coords:
-               print(geojsonfile, "len", len(linestring))
+               print(circuitname, "len", len(linestring))
                for point in linestring:
                     x, y = point
                     if index >= min and index < max:
