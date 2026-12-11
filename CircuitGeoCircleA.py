@@ -13,7 +13,7 @@ circuitsdata = []
 resp = requests.Response
 maxdifa = -1
 
-def readjson(jsonfile, sfindex):
+def readjson(circuitname, sfindex):
     totalcoords = []
     def coordinates_to_array(dat1, dat2):
         totalcoords = []
@@ -35,8 +35,8 @@ def readjson(jsonfile, sfindex):
                 coord = [lon, lat, alt]
                 totalcoords.append(coord)
         return totalcoords
-    file1str = "Data/" + jsonfile + "-1.json"
-    file2str = "Data/" + jsonfile + "-2.json"
+    file1str = "Data/" + circuitname + "-1.json"
+    file2str = "Data/" + circuitname + "-2.json"
     if os.path.exists(file1str):
         with open(file1str, 'r') as file1:
             data1 = json.load(file1)
