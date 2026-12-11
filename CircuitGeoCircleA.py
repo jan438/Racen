@@ -219,6 +219,11 @@ if __name__ == "__main__":
         if circuitname == "az-2016":
 #        if True:
             selectedcoords = readgeojsonfile(circuitname, 0, 100)
+            print("len selected coords", len(selectedcoords))
+            resp = lookuphighs(selectedcoords)
+            print('Response HTTP Status Code: {status_code}'.format(status_code=resp.status_code))
+            if resp.status_code == 200:
+                print("200")
             jsonfile = circuitsdata[i][1]
             sfindex = int(circuitsdata[i][12])
             coordinates = readjson(jsonfile, sfindex)
