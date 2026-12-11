@@ -213,7 +213,6 @@ if __name__ == "__main__":
         for row in csvreader:
             circuitsdata.append(row)
             count += 1
-    print("circuitsdata count", count)
     maxdifa = max_dif_altitude()
     for i in range(len(circuitsdata)):
         circuitname = circuitsdata[i][1]
