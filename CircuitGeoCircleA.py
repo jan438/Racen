@@ -1,12 +1,15 @@
+import requests
 import json
 import os
 import sys
 import csv
 import svgwrite
 import math
+import geojson
 from geopy.distance import great_circle
 
 circuitsdata = []
+resp = requests.Response
 maxdifa = -1
 
 def readjson(jsonfile, sfindex):
@@ -159,6 +162,28 @@ def path_to_svg(jsonfile, coords, maxdifa):
     dwg.add(high)
     dwg.save()
     return [gcircle]
+   
+def readgeojsonfile(geojsonfile, min, max):
+    index = 0
+    selectioncoords = []
+    with open("Data/" + geojsonfile + ".geojson", 'r') as file:
+        geojson_data = geojson.load(file)
+    features = geojson_data['features']
+    print("Count features", len(features))
+    for feature in features:
+        geometry = feature["geometry"]
+        properties = feature['properties']
+        if geometry['type'] == 'LineString':
+            coordinates = geometry["coordinates"]
+            coords = [coordinates]
+            for linestring in coords:
+               print(geojsonfile, "len", len(linestring))
+               for point in linestring:
+                    x, y = point
+                    if index >= min and index < max:
+                        selectioncoords.append([x, y])
+                    index += 1
+    return selectioncoords 
     
 def lookuphighs(selectedcoords):
     url = "https://api.opentopodata.org/v1/srtm30m"
@@ -191,8 +216,10 @@ if __name__ == "__main__":
     print("circuitsdata count", count)
     maxdifa = max_dif_altitude()
     for i in range(len(circuitsdata)):
-        if circuitsdata[i][1] == "az-2016":
+        circuitname = circuitsdata[i][1]
+        if circuitname == "az-2016":
 #        if True:
+            selectedcoords = readgeojsonfile(circuitname, 0, 100)
             jsonfile = circuitsdata[i][1]
             sfindex = int(circuitsdata[i][12])
             coordinates = readjson(jsonfile, sfindex)
