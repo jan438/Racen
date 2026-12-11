@@ -224,6 +224,7 @@ if __name__ == "__main__":
             print('Response HTTP Status Code: {status_code}'.format(status_code=resp.status_code))
             if resp.status_code == 200:
                 highslows = resp.content
+                data1 = json.loads(highslows.decode('utf-8'))
             jsonfile = circuitsdata[i][1]
             sfindex = int(circuitsdata[i][12])
             coordinates = readjson(jsonfile, sfindex)
