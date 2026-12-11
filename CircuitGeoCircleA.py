@@ -234,13 +234,13 @@ if __name__ == "__main__":
                     if resp.status_code == 200:
                         highslows = resp.content
                         data2 = json.loads(highslows.decode('utf-8'))
-            jsonfile = circuitsdata[i][1]
+            circuitname = circuitsdata[i][1]
             sfindex = int(circuitsdata[i][12])
-            coordinates = readjson(jsonfile, sfindex)
+            coordinates = readjson(circuitname, sfindex)
             if circuitsdata[i][1] == "az-2016":
                 coordinates.reverse()
             try:
-                [gcircle] = path_to_svg(jsonfile, coordinates, maxdifa)
+                [gcircle] = path_to_svg(circuitname, coordinates, maxdifa)
                 print(f'{circuitsdata[i][0]}, {circuitsdata[i][1]}, len coordinates, {len(coordinates)}, gcircle, {gcircle:.3f}')
             except Exception as e:
                 print(f"Error calculating path length: {e}")
