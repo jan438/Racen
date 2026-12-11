@@ -102,7 +102,7 @@ bottom_margin = 20
 left_margin = 10
 circuitsdata = sorted(circuitsdata, key=operator.itemgetter(24))    
 pdfmetrics.registerFont(TTFont('LiberationSerif', 'LiberationSerif-Regular.ttf'))
-my_canvas = canvas.Canvas('PDF/Circuits2027LMP.pdf')
+my_canvas = canvas.Canvas('PDF/Circuits2027LM.pdf')
 my_canvas.setFillColorRGB(0,0,0)
 my_canvas.rect(left_padding, bottom_padding, width, height, fill=1)
 my_canvas.setFillColorRGB(255,170,0)
