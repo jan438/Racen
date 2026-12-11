@@ -6,6 +6,7 @@ import csv
 import svgwrite
 import math
 import geojson
+import time
 from geopy.distance import great_circle
 
 circuitsdata = []
@@ -225,6 +226,14 @@ if __name__ == "__main__":
             if resp.status_code == 200:
                 highslows = resp.content
                 data1 = json.loads(highslows.decode('utf-8'))
+                time.sleep(2.0)
+                selectedcoords = readgeojsonfile(circuitname, 100, 200)
+                if len(selectedcoords) > 0:
+                    resp = lookuphighs(selectedcoords)
+                    print('Response HTTP Status Code: {status_code}'.format(status_code=resp.status_code))
+                    if resp.status_code == 200:
+                        highslows = resp.content
+                        data2 = json.loads(highslows.decode('utf-8'))
             jsonfile = circuitsdata[i][1]
             sfindex = int(circuitsdata[i][12])
             coordinates = readjson(jsonfile, sfindex)
