@@ -181,6 +181,8 @@ if __name__ == "__main__":
             jsonfile = circuitsdata[i][1]
             sfindex = int(circuitsdata[i][12])
             coordinates = readjson(jsonfile, sfindex)
+            if circuitsdata[i][1] == "az-2016":
+                coordinates.reverse()
             try:
                 [gcircle] = path_to_svg(jsonfile, coordinates, maxdifa)
                 print(f'{circuitsdata[i][0]}, {circuitsdata[i][1]}, len coordinates, {len(coordinates)}, gcircle, {gcircle:.3f}')
