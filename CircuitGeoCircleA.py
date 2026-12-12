@@ -75,7 +75,7 @@ def readjsondata(dat1, dat2, sfindex):
     return totalcoords
     
 def lookupsf(circuitname):
-    sf = -1
+    ind = [-1, -1, -1]
     with open("GeoJSON/" + circuitname + "s.geojson", 'r') as file:
         geojson_data = geojson.load(file)
     features = geojson_data['features']
@@ -100,8 +100,8 @@ def lookupsf(circuitname):
                     d = great_circle(coord1, coord2).km
                     if maxd < d:
                         maxd = d
-                        sf = i
-    return sf
+                        ind[0] = i
+    return ind
        
 def max_dif_altitude():
     maxdifa = -1
@@ -288,8 +288,8 @@ if __name__ == "__main__":
                     if resp.status_code == 200:
                         highslows = resp.content
                         data2 = json.loads(highslows.decode('utf-8'))
-            sfindex = lookupsf(circuitname)
-            coordinates = readjsondata(data1, data2, sfindex)
+            ind = lookupsf(circuitname)
+            coordinates = readjsondata(data1, data2, ind[0])
             if circuitsdata[i][1] == "us-2023":
                 coordinates.reverse()
             try:
