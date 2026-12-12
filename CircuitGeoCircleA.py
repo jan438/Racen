@@ -112,7 +112,7 @@ def lookupsf(circuitname):
                     linecoord = (lon, lat)
                     d1 = great_circle(coord1, linecoord).km
                     print("before", coord1, ind1, d1)
-                    if maxd1 < d1:
+                    if d1 < maxd1:
                         maxd1 = d1
                         ind1 = i    
                         print("after", coord1, ind1, d1)        
