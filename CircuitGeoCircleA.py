@@ -49,6 +49,32 @@ def readjsonfile(circuitname, sfindex):
     totalcoords = totalcoords[sfindex:] + totalcoords[:sfindex]
     return totalcoords
     
+def readjsondata(dat1, dat2, sfindex):
+    totalcoords = []
+    def coordinates_to_array(dat1, dat2):
+        totalcoords = []
+        res1 = dat1["results"]
+        for item in res1:
+            alt = item["elevation"]
+            location = item["location"]
+            lon = location["lng"]
+            lat = location["lat"]
+            coord = [lon, lat, alt]
+            totalcoords.append(coord)
+        if dat2 is not None:
+            res2 = dat2["results"]
+            for item in res2:
+                alt = item["elevation"]
+                location = item["location"]
+                lon = location["lng"]
+                lat = location["lat"]
+                coord = [lon, lat, alt]
+                totalcoords.append(coord)
+        return totalcoords
+    totalcoords = coordinates_to_array(data1, data2)
+    totalcoords = totalcoords[sfindex:] + totalcoords[:sfindex]
+    return totalcoords
+       
 def max_dif_altitude():
     maxdifa = -1
     for i in range(len(circuitsdata)):
@@ -219,6 +245,8 @@ if __name__ == "__main__":
         circuitname = circuitsdata[i][1]
         if circuitname == "az-2016":
 #        if True:
+            data1 = None
+            data2 = None
             selectedcoords = readgeojsonfile(circuitname, 0, 100)
             print("len selected coords", len(selectedcoords))
             resp = lookuphighs(selectedcoords)
@@ -235,7 +263,7 @@ if __name__ == "__main__":
                         highslows = resp.content
                         data2 = json.loads(highslows.decode('utf-8'))
             sfindex = int(circuitsdata[i][12])
-            coordinates = readjsonfile(circuitname, sfindex)
+            coordinates = readjsondata(data1, data2, sfindex)
             if circuitsdata[i][1] == "az-2016":
                 coordinates.reverse()
             try:
