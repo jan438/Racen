@@ -312,7 +312,17 @@ if __name__ == "__main__":
             [ind1, ind2, ind3] = lookupsf(circuitname)
             print("startsf", ind1, "sector2", ind2, "sector3", ind3)
             coordinates = readjsondata(data1, data2, ind1)
-            if circuitsdata[i][1] == "us-2023":
+            if ind1<ind2 and ind2<ind3 and ind1<ind3:
+                coordinates.reverse()
+            if ind1<ind3 and ind3<ind2 and ind1<ind2:
+                coordinates.reverse()
+            if ind2<ind1 and ind2<ind3 and ind1<ind3:
+                coordinates.reverse()
+            if ind2<ind3 and ind3<ind1 and ind2<ind1:
+                coordinates.reverse()
+            if ind3<ind2 and ind2<ind1 and ind3<ind1:
+                coordinates.reverse()
+            if ind3<ind1 and ind1<ind2 and ind3<ind2:    
                 coordinates.reverse()
             try:
                 [gcircle] = path_to_svg(circuitname, coordinates, maxdifa)
