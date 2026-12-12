@@ -13,7 +13,7 @@ circuitsdata = []
 resp = requests.Response
 maxdifa = -1
 
-def readjsonfile(circuitname, sfindex):
+def readjsonfile(circuitname):
     totalcoords = []
     def coordinates_to_array(dat1, dat2):
         totalcoords = []
@@ -46,7 +46,6 @@ def readjsonfile(circuitname, sfindex):
             else:
                 data2 = None
             totalcoords = coordinates_to_array(data1, data2)
-    totalcoords = totalcoords[sfindex:] + totalcoords[:sfindex]
     return totalcoords
     
 def readjsondata(dat1, dat2, sfindex):
@@ -83,7 +82,7 @@ def max_dif_altitude():
         gcircle = 0.0
         jsonfile = circuitsdata[i][1]
         sfindex = int(circuitsdata[i][12])
-        coordinates = readjsonfile(jsonfile, sfindex)
+        coordinates = readjsonfile(jsonfile)
         for j in range(len(coordinates)):
             lat, lon, alt = coordinates[j]
             if alt > maxa:
@@ -97,7 +96,7 @@ def max_dif_altitude():
         gcircle = 0.0
         jsonfile = circuitsdata[i][1]
         sfindex = int(circuitsdata[i][12])
-        coords = readjsonfile(jsonfile, sfindex)
+        coords = readjsonfile(jsonfile)
         for j in range(len(coords) - 1):
             lat1, lon1, alt1 = coords[j]
             lat2, lon2, alt2 = coords[j + 1]
