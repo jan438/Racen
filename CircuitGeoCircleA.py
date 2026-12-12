@@ -139,7 +139,7 @@ def path_to_svg(circuitname, coords, maxdifa):
     if alt2 == mina:
         minal = sl  
     path_data += f" L {sl} {a2}"
-    dwg = svgwrite.Drawing('SVG/' + circuitname + 'A.svg', size=(f'950px', '20px'))
+    dwg = svgwrite.Drawing('SVG/' + circuitname + "A.svg", size=(f'950px', '20px'))
     path = dwg.path(d=path_data, fill="none", stroke='#00aa00', stroke_width=10)
     dwg.add(path)
     maxa = round(maxa)
@@ -234,7 +234,6 @@ if __name__ == "__main__":
                     if resp.status_code == 200:
                         highslows = resp.content
                         data2 = json.loads(highslows.decode('utf-8'))
-            circuitname = circuitsdata[i][1]
             sfindex = int(circuitsdata[i][12])
             coordinates = readjsonfile(circuitname, sfindex)
             if circuitsdata[i][1] == "az-2016":
