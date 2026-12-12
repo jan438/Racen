@@ -111,11 +111,18 @@ def lookupsf(circuitname):
                     lat, lon = linestring[i]
                     linecoord = (lon, lat)
                     d1 = great_circle(coord1, linecoord).km
-                    print("before", coord1, ind1, d1)
                     if d1 < maxd1:
                         maxd1 = d1
-                        ind1 = i    
-                        print("after", coord1, ind1, d1)        
+                        ind1 = i
+                    d2 = great_circle(coord2, linecoord).km
+                    if d2 < maxd2:
+                        maxd2 = d2
+                        ind2 = i
+                    d3 = great_circle(coord3, linecoord).km
+                    if d3 < maxd3:
+                        maxd3 = d3
+                        ind3 = i 
+    print(ind1, ind2, ind3)                             
     return ind1
        
 def max_dif_altitude():
