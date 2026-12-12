@@ -94,7 +94,9 @@ def lookupsf(circuitname):
             coordinates = geometry["coordinates"]
             lat3, lon3 = coordinates
             coord3 = (lon3, lat3)
-    maxd = math.inf
+    maxd1 = math.inf
+    maxd2 = math.inf
+    maxd3 = math.inf
     for feature in features:
         geometry = feature["geometry"]
         properties = feature['properties']
@@ -103,13 +105,21 @@ def lookupsf(circuitname):
             coords = [coordinates]
             for linestring in coords:
                 for i in range(len(linestring)):
-                    lat2, lon2 = linestring[i]
-                    coord2 = (lon2, lat2)
-                    d = great_circle(coord1, coord2).km
-                    if maxd < d:
-                        maxd = d
+                    lat, lon = linestring[i]
+                    linecoord = (lon, lat)
+                    d1 = great_circle(coord1, linecoord).km
+                    if maxd1 < d1:
+                        maxd1 = d1
                         ind[0] = i
-    print(coord1, coord2, coord3)
+                    d2 = great_circle(coord2, linecoord).km
+                    if maxd2 < d2:
+                        maxd2 = d2
+                        ind[1] = i
+                    d3 = great_circle(coord3, linecoord).km
+                    if maxd3 < d3:
+                        maxd3 = d3
+                        ind[2] = i             
+    print(ind[0], ind[1], ind[2], coord1, coord2, coord3)
     return ind
        
 def max_dif_altitude():
