@@ -1,0 +1,6 @@
+012 heen   if 0 < 1 and 1 < 2 and 0 < 2
+021 terug  if 0 < 2 and 2 < 1 and 0 < 1
+102 terug  if 1 < 0 and 1 < 2 and 0 < 2
+120 heen   if 1 < 2 and 2 < 0 and 1 < 0
+210 terug  if 2 < 1 and 1 < 0 and 2 < 0
+201 heen   if 2 < 0 and 0 < 1 and 2 < 1
