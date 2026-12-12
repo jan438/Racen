@@ -1,6 +1,0 @@
-012 heen   if ind1<ind2 and ind2<ind3 and ind1<ind3:
-021 terug  if ind1<ind3 and ind3<ind2 and ind1<ind2:
-102 terug  if ind2<ind1 and ind2<ind3 and ind1<ind3:
-120 heen   if ind2<ind3 and ind3<ind1 and ind2<ind1:
-210 terug  if ind3<ind2 and ind2<ind1 and ind3<ind1:
-201 heen   if ind3<ind1 and ind1<ind2 and ind3<ind2:
