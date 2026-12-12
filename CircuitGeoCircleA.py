@@ -122,8 +122,7 @@ def lookupsf(circuitname):
                     if d3 < maxd3:
                         maxd3 = d3
                         ind3 = i 
-    print(ind1, ind2, ind3)                             
-    return ind1
+    return [ind1, ind2, ind3]
        
 def max_dif_altitude():
     maxdifa = -1
@@ -310,8 +309,8 @@ if __name__ == "__main__":
                     if resp.status_code == 200:
                         highslows = resp.content
                         data2 = json.loads(highslows.decode('utf-8'))
-            ind1 = lookupsf(circuitname)
-            print("startsf", ind1)
+            [ind1, ind2, ind3] = lookupsf(circuitname)
+            print("startsf", ind1, "sector2", ind2, "sector3", ind3)
             coordinates = readjsondata(data1, data2, ind1)
             if circuitsdata[i][1] == "us-2023":
                 coordinates.reverse()
