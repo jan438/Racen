@@ -73,6 +73,10 @@ def readjsondata(dat1, dat2, sfindex):
     totalcoords = coordinates_to_array(data1, data2)
     totalcoords = totalcoords[sfindex:] + totalcoords[:sfindex]
     return totalcoords
+    
+def lookupsf():
+    sf = -1
+    return sf
        
 def max_dif_altitude():
     maxdifa = -1
@@ -81,7 +85,6 @@ def max_dif_altitude():
         maxa = -math.inf
         gcircle = 0.0
         jsonfile = circuitsdata[i][1]
-        sfindex = int(circuitsdata[i][12])
         coordinates = readjsonfile(jsonfile)
         for j in range(len(coordinates)):
             lat, lon, alt = coordinates[j]
@@ -95,7 +98,6 @@ def max_dif_altitude():
     for i in range(len(circuitsdata)):
         gcircle = 0.0
         jsonfile = circuitsdata[i][1]
-        sfindex = int(circuitsdata[i][12])
         coords = readjsonfile(jsonfile)
         for j in range(len(coords) - 1):
             lat1, lon1, alt1 = coords[j]
@@ -261,6 +263,7 @@ if __name__ == "__main__":
                     if resp.status_code == 200:
                         highslows = resp.content
                         data2 = json.loads(highslows.decode('utf-8'))
+            sfindex = lookupsf()
             sfindex = int(circuitsdata[i][12])
             coordinates = readjsondata(data1, data2, sfindex)
             if circuitsdata[i][1] == "us-2023":
