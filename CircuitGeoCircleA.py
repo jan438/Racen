@@ -96,6 +96,7 @@ def lookupsf(circuitname):
             coordinates = geometry["coordinates"]
             lat3, lon3 = coordinates
             coord3 = (lon3, lat3)
+    print(coord1, coord2, coord3)
     maxd1 = math.inf
     maxd2 = math.inf
     maxd3 = math.inf
@@ -121,7 +122,6 @@ def lookupsf(circuitname):
                     if maxd3 < d3:
                         maxd3 = d3
                         ind3 = i             
-    print(ind1, ind2, ind3, coord1, coord2, coord3)
     return ind1
        
 def max_dif_altitude():
