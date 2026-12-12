@@ -243,8 +243,8 @@ if __name__ == "__main__":
     maxdifa = max_dif_altitude()
     for i in range(len(circuitsdata)):
         circuitname = circuitsdata[i][1]
-        #if circuitname == "az-2016":
-        if True:
+        if circuitname == "us-2023":
+        #if True:
             data1 = None
             data2 = None
             selectedcoords = readgeojsonfile(circuitname, 0, 100)
@@ -264,7 +264,7 @@ if __name__ == "__main__":
                         data2 = json.loads(highslows.decode('utf-8'))
             sfindex = int(circuitsdata[i][12])
             coordinates = readjsondata(data1, data2, sfindex)
-            if circuitsdata[i][1] == "az-2016":
+            if circuitsdata[i][1] == "us-2023":
                 coordinates.reverse()
             try:
                 [gcircle] = path_to_svg(circuitname, coordinates, maxdifa)
