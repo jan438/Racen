@@ -74,7 +74,8 @@ def readjsondata(dat1, dat2, sfindex):
     totalcoords = totalcoords[sfindex:] + totalcoords[:sfindex]
     return totalcoords
     
-def lookupsf():
+def lookupsf(circuitname):
+    print("lookupsf", circuitname)
     sf = -1
     return sf
        
@@ -263,7 +264,7 @@ if __name__ == "__main__":
                     if resp.status_code == 200:
                         highslows = resp.content
                         data2 = json.loads(highslows.decode('utf-8'))
-            sfindex = lookupsf()
+            sfindex = lookupsf(circuitname)
             sfindex = int(circuitsdata[i][12])
             coordinates = readjsondata(data1, data2, sfindex)
             if circuitsdata[i][1] == "us-2023":
