@@ -97,7 +97,6 @@ def lookupsf(circuitname):
                 for i in range(len(linestring)):
                     lat2, lon2 = linestring[i]
                     coord2 = (lon2, lat2)
-                    print(coord1, coord2)
                     d = great_circle(coord1, coord2).km
                     if maxd < d:
                         maxd = d
@@ -290,7 +289,6 @@ if __name__ == "__main__":
                         highslows = resp.content
                         data2 = json.loads(highslows.decode('utf-8'))
             sfindex = lookupsf(circuitname)
-            sfindex = int(circuitsdata[i][12])
             coordinates = readjsondata(data1, data2, sfindex)
             if circuitsdata[i][1] == "us-2023":
                 coordinates.reverse()
