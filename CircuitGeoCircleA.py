@@ -75,8 +75,20 @@ def readjsondata(dat1, dat2, sfindex):
     return totalcoords
     
 def lookupsf(circuitname):
-    print("lookupsf", circuitname)
     sf = -1
+    with open("GeoJSON/" + circuitname + "s.geojson", 'r') as file:
+        geojson_data = geojson.load(file)
+    features = geojson_data['features']
+    for feature in features:
+        geometry = feature["geometry"]
+        properties = feature['properties']
+        if geometry['type'] == 'LineString':
+            coordinates = geometry["coordinates"]
+            coords = [coordinates]
+            for linestring in coords:
+               print(circuitname, "len", len(linestring))
+               for point in linestring:
+                    x, y = point
     return sf
        
 def max_dif_altitude():
