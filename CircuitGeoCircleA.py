@@ -82,15 +82,19 @@ def lookupsf(circuitname):
     for feature in features:
         geometry = feature["geometry"]
         properties = feature['properties']
-        if geometry['type'] == 'LineString':
-            coordinates = geometry["coordinates"]
-            coords = [coordinates]
-    for feature in features:
-        geometry = feature["geometry"]
-        properties = feature['properties']
         if geometry['type'] == 'Point' and properties['f1'] == "startfinish":
             coordinates = geometry["coordinates"]
             print("startfinish", coordinates)
+    for feature in features:
+        geometry = feature["geometry"]
+        properties = feature['properties']
+        if geometry['type'] == 'LineString':
+            coordinates = geometry["coordinates"]
+            coords = [coordinates]
+            for linestring in coords:
+               print("len", len(linestring))
+               for point in linestring:
+                    x, y = point
     return sf
        
 def max_dif_altitude():
