@@ -13,7 +13,7 @@ circuitsdata = []
 resp = requests.Response
 maxdifa = -1
 
-def readjson(circuitname, sfindex):
+def readjsonfile(circuitname, sfindex):
     totalcoords = []
     def coordinates_to_array(dat1, dat2):
         totalcoords = []
@@ -57,7 +57,7 @@ def max_dif_altitude():
         gcircle = 0.0
         jsonfile = circuitsdata[i][1]
         sfindex = int(circuitsdata[i][12])
-        coordinates = readjson(jsonfile, sfindex)
+        coordinates = readjsonfile(jsonfile, sfindex)
         for j in range(len(coordinates)):
             lat, lon, alt = coordinates[j]
             if alt > maxa:
@@ -71,7 +71,7 @@ def max_dif_altitude():
         gcircle = 0.0
         jsonfile = circuitsdata[i][1]
         sfindex = int(circuitsdata[i][12])
-        coords = readjson(jsonfile, sfindex)
+        coords = readjsonfile(jsonfile, sfindex)
         for j in range(len(coords) - 1):
             lat1, lon1, alt1 = coords[j]
             lat2, lon2, alt2 = coords[j + 1]
@@ -236,7 +236,7 @@ if __name__ == "__main__":
                         data2 = json.loads(highslows.decode('utf-8'))
             circuitname = circuitsdata[i][1]
             sfindex = int(circuitsdata[i][12])
-            coordinates = readjson(circuitname, sfindex)
+            coordinates = readjsonfile(circuitname, sfindex)
             if circuitsdata[i][1] == "az-2016":
                 coordinates.reverse()
             try:
