@@ -290,8 +290,8 @@ if __name__ == "__main__":
     maxdifa = max_dif_altitude()
     for i in range(len(circuitsdata)):
         circuitname = circuitsdata[i][1]
-        if circuitname == "us-2023":
-        #if True:
+        #if circuitname == "us-2023":
+        if True:
             data1 = None
             data2 = None
             selectedcoords = readgeojsonfile(circuitname, 0, 100)
