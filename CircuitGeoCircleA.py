@@ -13,7 +13,7 @@ circuitsdata = []
 resp = requests.Response
 maxdifa = -1
 
-def readjsonfile(circuitname):
+def readjsonaltitude(dat1, dat2):
     totalcoords = []
     def coordinates_to_array(dat1, dat2):
         totalcoords = []
@@ -35,17 +35,7 @@ def readjsonfile(circuitname):
                 coord = [lon, lat, alt]
                 totalcoords.append(coord)
         return totalcoords
-    file1str = "Data/" + circuitname + "-1.json"
-    file2str = "Data/" + circuitname + "-2.json"
-    if os.path.exists(file1str):
-        with open(file1str, 'r') as file1:
-            data1 = json.load(file1)
-            if os.path.exists(file2str):
-                with open(file2str, 'r') as file2:
-                    data2 = json.load(file2)
-            else:
-                data2 = None
-            totalcoords = coordinates_to_array(data1, data2)
+    totalcoords = coordinates_to_array(dat1, dat2)
     return totalcoords
     
 def readjsondata(dat1, dat2, sfindex):
@@ -127,11 +117,27 @@ def lookupsf(circuitname):
 def max_dif_altitude():
     maxdifa = -1
     for i in range(len(circuitsdata)):
+        circuitname = circuitsdata[i][1]
         mina = math.inf
         maxa = -math.inf
-        gcircle = 0.0
-        jsonfile = circuitsdata[i][1]
-        coordinates = readjsonfile(jsonfile)
+        data1 = None
+        data2 = None
+        selectedcoords = readgeojsonfile(circuitname, 0, 100)
+        print("len selected coords", len(selectedcoords))
+        resp = lookuphighs(selectedcoords)
+        print('Response HTTP Status Code: {status_code}'.format(status_code=resp.status_code))
+        if resp.status_code == 200:
+            highslows = resp.content
+            data1 = json.loads(highslows.decode('utf-8'))
+            time.sleep(2.0)
+            selectedcoords = readgeojsonfile(circuitname, 100, 200)
+            if len(selectedcoords) > 0:
+                resp = lookuphighs(selectedcoords)
+                print('Response HTTP Status Code: {status_code}'.format(status_code=resp.status_code))
+                if resp.status_code == 200:
+                    highslows = resp.content
+                    data2 = json.loads(highslows.decode('utf-8'))
+        coordinates = readjsonaltitude(data1, data2)
         for j in range(len(coordinates)):
             lat, lon, alt = coordinates[j]
             if alt > maxa:
@@ -141,23 +147,6 @@ def max_dif_altitude():
         difa = maxa - mina
         if difa > maxdifa:
             maxdifa = difa
-    for i in range(len(circuitsdata)):
-        gcircle = 0.0
-        jsonfile = circuitsdata[i][1]
-        coords = readjsonfile(jsonfile)
-        for j in range(len(coords) - 1):
-            lat1, lon1, alt1 = coords[j]
-            lat2, lon2, alt2 = coords[j + 1]
-            coord1 = (lon1, lat1)
-            coord2 = (lon2, lat2)
-            d = great_circle(coord1, coord2).km
-            gcircle += d
-        lat1, lon1, alt1 = coords[len(coords) - 1]    
-        lat2, lon2, alt2 = coords[0]
-        coord1 = (lon1, lat1)
-        coord2 = (lon2, lat2)
-        d = great_circle(coord1, coord2).km
-        gcircle += d
     print("maxdifa", maxdifa)
     return maxdifa
 
