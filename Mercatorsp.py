@@ -797,7 +797,7 @@ def GeoJSON_to_SVG(cx, circuit):
     trkData, pitData = calcProjection(origtrkData, origpitData)
     trkData, pitData, width, height = moveProjectedData(trkData, pitData)
     ind = nearestpoint(wptData, origtrkData[0])
-    print("indiceses", ind[0], ind[1], ind[2])
+    print("indiceses", circuit, ind[0], ind[1], ind[2])
     writeSvgTrk(trkData, pitData, width, height, circuit, ind)
     return
 def mercatorProjection(coord):
@@ -823,7 +823,7 @@ with open(file_to_open, 'r') as file:
         count += 1
 #print(count)
 for i in range(len(circuitsdata)):
-    if circuitsdata[i][1] == "be-1925":
+    if circuitsdata[i][1] == "at-1969":
     #if not circuitsdata[i][1] == "es-2026":
     #if True:
         cx = i
