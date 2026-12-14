@@ -195,6 +195,18 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
             for x, y in generateScaledSegment(segment, height, scale):
                 fp.write(' {} {}'.format(x, y))
             fp.write('" style="fill:url(#gradient1);stroke:none"/>\n')
+            if (ind[0]<ind[2] and ind[2]<ind[1] and ind[0]<ind[1]):
+                print(circuit)
+            if (ind[1]<ind[0] and ind[1]<ind[2] and ind[0]<ind[2]):
+                print(circuit)
+            if (ind[2]<ind[1] and ind[1]<ind[0] and ind[2]<ind[0]):
+                print(circuit)
+            if (ind[0]>ind[2] and ind[2]>ind[1] and ind[0]>ind[1]):
+                print(circuit)
+            if (ind[1]>ind[0] and ind[1]>ind[2] and ind[0]>ind[2]):
+                print(circuit)
+            if (ind[2]>ind[1] and ind[1]>ind[0] and ind[2]>ind[0]):  
+                rint(circuit)           
             if circuit =="ae-2009":
                 # 72 134 27
                 sector1e = segment[:ind[0]+1]
