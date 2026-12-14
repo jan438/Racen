@@ -793,11 +793,11 @@ def GeoJSON_to_SVG(cx, circuit):
         process_geometry(geom, properties, custom_symbol, gpx, circuit)
     gpxxml = gpx.to_xml()
     origtrkData, origpitData, wptData = parseGpx(gpxxml)
-    print("wptData", wptData[0][0], wptData[1][0], wptData[2][0], "len pit", len(origpitData[0]))
+    #print("wptData", wptData[0][0], wptData[1][0], wptData[2][0], "len pit", len(origpitData[0]))
     trkData, pitData = calcProjection(origtrkData, origpitData)
     trkData, pitData, width, height = moveProjectedData(trkData, pitData)
     ind = nearestpoint(wptData, origtrkData[0])
-    print("indiceses", circuit, ind[0], ind[1], ind[2], trkData)
+    #print("indiceses", circuit, ind[0], ind[1], ind[2], trkData)
     writeSvgTrk(trkData, pitData, width, height, circuit, ind)
     return
 def mercatorProjection(coord):
