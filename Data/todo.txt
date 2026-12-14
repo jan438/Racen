@@ -1,4 +1,14 @@
        if (ind[0]<ind[2] and ind[2]<ind[1] and ind[0]<ind[1]):
+       
+       be-1925
+       # 31 154 105
+       sector2 = segment[ind[0]:ind[2]+1]
+       sector1e = segment[:ind[0]+1]
+       sector1b = segment[ind[1]:]
+       sector3 = segment[ind[2]:ind[1]+1]
+       
+       021
+       
        if (ind[1]<ind[0] and ind[1]<ind[2] and ind[0]<ind[2]):
        if (ind[2]<ind[1] and ind[1]<ind[0] and ind[2]<ind[0]):
        
