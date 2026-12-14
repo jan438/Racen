@@ -1,0 +1,7 @@
+       if (ind[0]<ind[2] and ind[2]<ind[1] and ind[0]<ind[1]):
+       if (ind[1]<ind[0] and ind[1]<ind[2] and ind[0]<ind[2]):
+       if (ind[2]<ind[1] and ind[1]<ind[0] and ind[2]<ind[0]):
+       
+       if (ind[0]>ind[2] and ind[2]>ind[1] and ind[0]>ind[1]):
+       if (ind[1]>ind[0] and ind[1]>ind[2] and ind[0]>ind[2]):
+       if (ind[2]>ind[1] and ind[1]>ind[0] and ind[2]>ind[0]):
