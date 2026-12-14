@@ -241,6 +241,26 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))             
             if (ind[2]<ind[1] and ind[1]<ind[0] and ind[2]<ind[0]):
                 print("2", circuit)
+                sector1b = segment[ind[0]:]
+                sector1e = segment[:ind[2]+1]
+                sector2 = segment[ind[2]:ind[1]+1]
+                sector3 = segment[ind[1]:ind[0]+1]
+                fp.write('<path d="M')
+                for x, y in generateScaledSegment(sector1b, height, scale):
+                    fp.write(' {} {}'.format(x, y))
+                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
+                fp.write('<path d="M')
+                for x, y in generateScaledSegment(sector1e, height, scale):
+                    fp.write(' {} {}'.format(x, y))
+                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
+                fp.write('<path d="M')
+                for x, y in generateScaledSegment(sector2, height, scale):
+                    fp.write(' {} {}'.format(x, y))
+                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec2color))
+                fp.write('<path d="M')
+                for x, y in generateScaledSegment(sector3, height, scale):
+                    fp.write(' {} {}'.format(x, y))
+                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
             if (ind[0]>ind[2] and ind[2]>ind[1] and ind[0]>ind[1]):
                 print("3", circuit)
                 sector1e = segment[:ind[1]+1]
@@ -287,28 +307,6 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec2color))
             if (ind[2]>ind[1] and ind[1]>ind[0] and ind[2]>ind[0]):  
                 print("5", circuit)           
-            if circuit =="az-2016":
-                # 87 62 21
-                sector1b = segment[ind[0]:]
-                sector1e = segment[:ind[2]+1]
-                sector2 = segment[ind[2]:ind[1]+1]
-                sector3 = segment[ind[1]:ind[0]+1]
-                fp.write('<path d="M')
-                for x, y in generateScaledSegment(sector1b, height, scale):
-                    fp.write(' {} {}'.format(x, y))
-                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
-                fp.write('<path d="M')
-                for x, y in generateScaledSegment(sector1e, height, scale):
-                    fp.write(' {} {}'.format(x, y))
-                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
-                fp.write('<path d="M')
-                for x, y in generateScaledSegment(sector2, height, scale):
-                    fp.write(' {} {}'.format(x, y))
-                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec2color))
-                fp.write('<path d="M')
-                for x, y in generateScaledSegment(sector3, height, scale):
-                    fp.write(' {} {}'.format(x, y))
-                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
             if circuit =="be-1925":
                 # 31 154 105
                 sector2 = segment[ind[0]:ind[2]+1]
