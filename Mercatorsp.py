@@ -822,7 +822,8 @@ with open(file_to_open, 'r') as file:
         count += 1
 #print(count)
 for i in range(len(circuitsdata)):
-    if not circuitsdata[i][1] == "es-2026":
+    if circuitsdata[i][1] == "be-1925":
+    #if not circuitsdata[i][1] == "es-2026":
     #if True:
         cx = i
         print(cx, "GPX_to_SVG", circuitsdata[cx][1])
