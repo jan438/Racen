@@ -223,6 +223,26 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
                 print("2", circuit)
             if (ind[0]>ind[2] and ind[2]>ind[1] and ind[0]>ind[1]):
                 print("3", circuit)
+                sector1e = segment[:ind[1]+1]
+                sector1b = segment[ind[0]:]
+                sector2 = segment[ind[1]:ind[2]+1]
+                sector3 = segment[ind[2]:ind[0]+1]
+                fp.write('<path d="M')
+                for x, y in generateScaledSegment(sector2, height, scale):
+                    fp.write(' {} {}'.format(x, y))
+                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec2color))
+                fp.write('<path d="M')
+                for x, y in generateScaledSegment(sector1e, height, scale):
+                    fp.write(' {} {}'.format(x, y))
+                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
+                fp.write('<path d="M')
+                for x, y in generateScaledSegment(sector1b, height, scale):
+                    fp.write(' {} {}'.format(x, y))
+                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
+                fp.write('<path d="M')
+                for x, y in generateScaledSegment(sector3, height, scale):
+                    fp.write(' {} {}'.format(x, y))
+                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
             if (ind[1]>ind[0] and ind[1]>ind[2] and ind[0]>ind[2]):
                 print("4", circuit)
             if (ind[2]>ind[1] and ind[1]>ind[0] and ind[2]>ind[0]):  
@@ -269,28 +289,6 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind):
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
                 fp.write('<path d="M')
                 for x, y in generateScaledSegment(sector3e, height, scale):
-                    fp.write(' {} {}'.format(x, y))
-                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
-            if circuit =="au-1953":
-                # 147 45 93
-                sector1e = segment[:ind[1]+1]
-                sector1b = segment[ind[0]:]
-                sector2 = segment[ind[1]:ind[2]+1]
-                sector3 = segment[ind[2]:ind[0]+1]
-                fp.write('<path d="M')
-                for x, y in generateScaledSegment(sector2, height, scale):
-                    fp.write(' {} {}'.format(x, y))
-                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec2color))
-                fp.write('<path d="M')
-                for x, y in generateScaledSegment(sector1e, height, scale):
-                    fp.write(' {} {}'.format(x, y))
-                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
-                fp.write('<path d="M')
-                for x, y in generateScaledSegment(sector1b, height, scale):
-                    fp.write(' {} {}'.format(x, y))
-                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
-                fp.write('<path d="M')
-                for x, y in generateScaledSegment(sector3, height, scale):
                     fp.write(' {} {}'.format(x, y))
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
             if circuit =="az-2016":
@@ -832,7 +830,7 @@ with open(file_to_open, 'r') as file:
         count += 1
 #print(count)
 for i in range(len(circuitsdata)):
-    if circuitsdata[i][1] == "us-2023":
+    if circuitsdata[i][1] == "au-1953":
     #if True:
         cx = i
         print(cx, "GPX_to_SVG", circuitsdata[cx][1])
