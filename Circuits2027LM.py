@@ -22,7 +22,7 @@ from svglib.svglib import svg2rlg, load_svg_file, SvgRenderer
 circuitscale = 0.08
 altitudescale = 0.15
 worldmapscale = 0.6
-worldmap_x = 118
+worldmap_x = 117
 worldmap_y = 285
 locationscale = 0.017
 turnscale = 0.02
