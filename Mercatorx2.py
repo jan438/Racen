@@ -162,7 +162,7 @@ def writeSvgTrk(trkData, width, height, circuit):
             for x, y in generateScaledSegment(segment, height, scale):
                 fp.write(' {} {}'.format(x, y))
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
-            fp.write('<circle r="50" cx="300" cy="2070" fill="url(#grad2)" />\n')
+            fp.write('<circle r="50" cx="{}" cy="2070" fill="url(#grad2)" />\n'.format(cx))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
         fp.write('<g>\n')
