@@ -162,7 +162,7 @@ def writeSvgTrk(trkData, width, height, circuit):
             for x, y in generateScaledSegment(segment, height, scale):
                 fp.write(' {} {}'.format(x, y))
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
-            fp.write('<circle r="60" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(cx, cy))
+            fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(sf, cx, cy))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
         fp.write('<g>\n')
@@ -174,7 +174,7 @@ def writeSvgTrk(trkData, width, height, circuit):
         fp.write('</g>\n')
     fp.write('</svg>\n')
     fp.close()
-def GeoJSON_to_SVG(cx, cy, circuit):
+def GeoJSON_to_SVG(cx, cy, sf, circuit):
     def nearestpoint(wptData, coords):
         ind = []
         for j in range(3):
@@ -259,10 +259,11 @@ with open(file_to_open, 'r') as file:
         count += 1
 #print(count)
 for i in range(len(circuitsdata)):
-    #if circuitsdata[i][1] == "ae-2009":
-    if True:
+    if circuitsdata[i][1] == "ca-1978":
+    #if True:
         print(i, "GPX_to_SVG", circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
         cy = int(circuitsdata[i][33])
-        GeoJSON_to_SVG(cx, cy, circuitsdata[i][1])
+        sf = int(circuitsdata[i][34])
+        GeoJSON_to_SVG(cx, cy, sf, circuitsdata[i][1])
 key = input("Wait")
