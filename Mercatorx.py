@@ -135,7 +135,7 @@ def writeSvgTrk(trkData, width, height, circuit):
               'viewBox="0 0 {width} {height}">\n').format(unit = unit,
                                                           width = width * scale,
                                                           height = height * scale))
-    fp.write(f'<defs><radialGradient id="grad1" cx="{cx}%" cy="{cy}%" r="7%"><stop offset="0%" stop-color="{rustedgold}" /><stop offset="100%" stop-color="{silverhead}" /></radialGradient></defs>')
+    fp.write(f'<defs><radialGradient id="grad1" cx="{cx}%" cy="{cy}%" r="7%"><stop offset="0%" stop-color="{rustedgold}" /><stop offset="100%" stop-color="{silverhead}" /></radialGradient><radialGradient id="grad2" cx="50%" cy="50%" r="50%" fx="50%" fy="50%"><stop offset="0%" stop-color="#ce9e62" /><stop offset="100%" stop-color="#4b6777" /></radialGradient></defs>')
     circularSegments, straightSegments = searchCircularSegments(trkData)
     realCircularSegments = []
     singlePoints = []
@@ -161,7 +161,8 @@ def writeSvgTrk(trkData, width, height, circuit):
             fp.write('<path d="M')
             for x, y in generateScaledSegment(segment, height, scale):
                 fp.write(' {} {}'.format(x, y))
-            fp.write(' Z" style="fill:url(#grad1);stroke:none"/>\n')
+            fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
+            fp.write('<circle r="50" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(cx, cy))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
         fp.write('<g>\n')
@@ -173,7 +174,7 @@ def writeSvgTrk(trkData, width, height, circuit):
         fp.write('</g>\n')
     fp.write('</svg>\n')
     fp.close()
-def GeoJSON_to_SVG(cx, circuit):
+def GeoJSON_to_SVG(cx, cy, circuit):
     def nearestpoint(wptData, coords):
         ind = []
         for j in range(3):
@@ -258,10 +259,10 @@ with open(file_to_open, 'r') as file:
         count += 1
 #print(count)
 for i in range(len(circuitsdata)):
-    #if circuitsdata[i][1] == "tr-2005":
-    if True:
+    if circuitsdata[i][1] == "ca-1978":
+    #if True:
         print(i, "GPX_to_SVG", circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
         cy = int(circuitsdata[i][33])
-        GeoJSON_to_SVG(cx, circuitsdata[i][1])
+        GeoJSON_to_SVG(cx, cy, circuitsdata[i][1])
 key = input("Wait")
