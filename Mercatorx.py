@@ -135,7 +135,7 @@ def writeSvgTrk(trkData, width, height, circuit):
               'viewBox="0 0 {width} {height}">\n').format(unit = unit,
                                                           width = width * scale,
                                                           height = height * scale))
-    fp.write(f'<defs><radialGradient id="grad1" cx="{cx}%" cy="{cy}%" r="7%"><stop offset="0%" stop-color="{rustedgold}" /><stop offset="100%" stop-color="{silverhead}" /></radialGradient><radialGradient id="grad2" cx="50%" cy="50%" r="50%" fx="50%" fy="50%"><stop offset="0%" stop-color="#ce9e62" /><stop offset="100%" stop-color="#4b6777" /></radialGradient></defs>')
+    fp.write(f'<defs><radialGradient id="grad1" cx="{cx}%" cy="{cy}%" r="7%"><stop offset="0%" stop-color="{rustedgold}" /><stop offset="100%" stop-color="{silverhead}" /></radialGradient><radialGradient id="grad2" cx="50%" cy="50%" r="50%" fx="50%" fy="50%"><stop offset="50%" stop-color="#ce9e62" /><stop offset="100%" stop-color="#4b6777" /></radialGradient></defs>')
     circularSegments, straightSegments = searchCircularSegments(trkData)
     realCircularSegments = []
     singlePoints = []
@@ -162,7 +162,7 @@ def writeSvgTrk(trkData, width, height, circuit):
             for x, y in generateScaledSegment(segment, height, scale):
                 fp.write(' {} {}'.format(x, y))
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
-            fp.write('<circle r="50" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(cx, cy))
+            fp.write('<circle r="60" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(cx, cy))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
         fp.write('<g>\n')
