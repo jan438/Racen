@@ -307,12 +307,13 @@ for i in range(len(raceevents)):
 if rastermode:
     my_canvas.setLineWidth(0.5)
     dx = 10
+    dy = 10
     for i in range(24):
         # vertical lines
-        for j in range(1,14):
+        for j in range(50):
             my_canvas.line(0 + j * dx, 0, 0 + j * dx, A4_height)
         # horizontal lines
-        for j in range(1,12):
-            my_canvas.line(leftmargin + col * colwidth, bottommargin + 10 + row * rowheight + j * 10, leftmargin + (col + 1) * colwidth - 10, bottommargin + 10 + row * rowheight + j * 10)
+        for j in range(75):
+            my_canvas.line(0, 0 + j * dy, A4_width, 0 + j * dy)
 my_canvas.save()
 key = input("Wait")
