@@ -306,7 +306,7 @@ for i in range(len(raceevents)):
             row = row - 1
 if rastermode:
     my_canvas.setLineWidth(0.1)
-    my_canvas.setFillColor(HexColor('#ffffff'))
+    my_canvas.setStrokeColor(HexColor('#ffffff'))
     dx = 5
     dy = 5
     for i in range(24):
