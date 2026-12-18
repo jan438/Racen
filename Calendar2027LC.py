@@ -307,16 +307,14 @@ for i in range(len(raceevents)):
 if rastermode:
     my_canvas.setLineWidth(0.1)
     my_canvas.setStrokeColor(HexColor('#ffffff'))
-    dx = 5
-    dy = 5
-    cntverlines = round(A4_width / dx)
-    cnthorlines = round(A4_height / dy)
-    for i in range(24):
-        # vertical lines
-        for j in range(cntverlines):
-            my_canvas.line(0 + j * dx, 0, 0 + j * dx, A4_height)
-        # horizontal lines
-        for j in range(cnthorlines):
-            my_canvas.line(0, 0 + j * dy, A4_width, 0 + j * dy)
+    d = 2
+    cntverlines = round(A4_width / d)
+    cnthorlines = round(A4_height / d)
+    # vertical lines
+    for j in range(cntverlines):
+        my_canvas.line(j * d, 0, j * d, A4_height)
+    # horizontal lines
+    for j in range(cnthorlines):
+        my_canvas.line(0, j * d, A4_width, j * d)
 my_canvas.save()
 key = input("Wait")
