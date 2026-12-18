@@ -44,7 +44,7 @@ width = A4_width
 height = A4_height
 arcdim = 20.0
 calfont = "LiberationSerif"
-rastermode = False
+rastermode = True
 
 class RaceEvent:
     def __init__(self, summary, day, location, description, starttime, endtime, month):
@@ -305,7 +305,7 @@ for i in range(len(raceevents)):
             col = 0
             row = row - 1
 if rastermode:
-    my_canvas.setLineWidth(0.1)
+    my_canvas.setLineWidth(0.05)
     my_canvas.setStrokeColor(HexColor('#ffffff'))
     d = 3
     cntverlines = round(A4_width / d)
