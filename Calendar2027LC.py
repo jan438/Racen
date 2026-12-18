@@ -307,7 +307,7 @@ for i in range(len(raceevents)):
 if rastermode:
     my_canvas.setLineWidth(0.1)
     my_canvas.setStrokeColor(HexColor('#ffffff'))
-    d = 2
+    d = 3
     cntverlines = round(A4_width / d)
     cnthorlines = round(A4_height / d)
     # vertical lines
