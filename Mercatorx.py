@@ -117,6 +117,7 @@ def generateScaledSegment(segment, height, scale):
     for coord in segment:
         yield scaleCoords(coord, height, scale)
 def writeSvgTrk(trkData, width, height, circuit):
+    rastermode = True
     maxPixels = 3000
     dropSinglePoints = False
     if width <= maxPixels and height <= maxPixels:
@@ -163,6 +164,8 @@ def writeSvgTrk(trkData, width, height, circuit):
                 fp.write(' {} {}'.format(x, y))
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
             fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(sf, cx, cy))
+        if rastermode:
+            fp.write('<circle r="{}" cx="{}" cy="{}" fill="red" />\n'.format(sf, cx, cy))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
         fp.write('<g>\n')
