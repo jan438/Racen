@@ -305,9 +305,10 @@ for i in range(len(raceevents)):
             col = 0
             row = row - 1
 if rastermode:
-    my_canvas.setLineWidth(0.5)
-    dx = 10
-    dy = 10
+    my_canvas.setLineWidth(0.1)
+    my_canvas.setFillColor(HexColor('#ffffff'))
+    dx = 5
+    dy = 5
     for i in range(24):
         # vertical lines
         for j in range(50):
