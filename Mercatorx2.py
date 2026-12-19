@@ -239,7 +239,8 @@ def GeoJSON_to_SVG(cx, cy, sf, circuit):
     print("before SvgTrk", len(trkData[0]))
     writeSvgTrk(trkData, width, height, circuit)
     return
-def ScaleGeoJSON(cx, cy, sf, circuit):
+def ScaleGeoJSON(circuit):
+    sf = 0
     custom_symbol = "Red"
     with open('GeoJSON/' + circuit + 's.geojson', 'r') as infile:
         geodata = json.load(infile)
@@ -257,7 +258,7 @@ def ScaleGeoJSON(cx, cy, sf, circuit):
     print("wptData", wptData[0][0], wptData[1][0], wptData[2][0])
     trkData = calcProjection(origtrkData)
     trkData, width, height = moveProjectedData(trkData)
-    return
+    return sf
 def mercatorProjection(coord):
     r = 6378137.0
     x = r * coord[0] * math.pi / 180.0
@@ -284,10 +285,7 @@ for i in range(len(circuitsdata)):
     #if circuitsdata[i][1] == "at-1969":
     if True:
         print(i, "GPX_to_SVG", circuitsdata[i][1])
-        cx = -1
-        cy = -1
-        sf = 0
-        ScaleGeoJSON(cx, cy, sf, circuitsdata[i][1])
+        sf = ScaleGeoJSON(circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
         cy = int(circuitsdata[i][33])
         sf = int(circuitsdata[i][34])
