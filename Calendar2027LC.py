@@ -127,6 +127,7 @@ def placeSVG(svgfile):
     else:
         scaling_y = (max_height / float(drawing.height)) * scaling_factor
         scaling_x = scaling_y
+    print("placeSVG", svgfile, drawing.width, drawing.height)
     drawing.width = drawing.minWidth() * scaling_x
     drawing.height = drawing.height * scaling_y
     drawing.scale(scaling_x, scaling_y)
