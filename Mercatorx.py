@@ -286,8 +286,8 @@ with open(file_to_open, 'r') as file:
         count += 1
 #print(count)
 for i in range(len(circuitsdata)):
-    #if circuitsdata[i][1] == "be-1925" or circuitsdata[i][1] == "br-1940":
-    if True:
+    if circuitsdata[i][1] == "be-1925" or circuitsdata[i][1] == "br-1940":
+    #if True:
 #        print(i, "GPX_to_SVG", circuitsdata[i][1])
         sf = ScaleGeoJSON(circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
