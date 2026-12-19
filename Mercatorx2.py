@@ -28,7 +28,7 @@ def process_linestring(geom, properties, gpx, circuit):
     for coord in node:
         gpx_segment.points.append(gpxpy.gpx.GPXTrackPoint(coord[1],  coord[0]))
         cnt += 1
-    print(circuit, "linestring", cnt)
+#    print(circuit, "linestring", cnt)
 def process_point(geom, properties, custom_symbol, gpx, circuit):
     node = geom['coordinates']
     new_wpt = gpxpy.gpx.GPXWaypoint()
@@ -227,16 +227,16 @@ def GeoJSON_to_SVG(cx, cy, sf, circuit):
         process_geometry(geom, properties, custom_symbol, gpx, circuit)
     gpxxml = gpx.to_xml()
     origtrkData, wptData = parseGpx(gpxxml)
-    print("after parseGpx", len(origtrkData[0]))
+#    print("after parseGpx", len(origtrkData[0]))
     if origtrkData == []:
         print('No data to convert. Terminating.', file = sys.stderr)
         sys.exit(1)
-    print("wptData", wptData[0][0], wptData[1][0], wptData[2][0])
+#    print("wptData", wptData[0][0], wptData[1][0], wptData[2][0])
     trkData = calcProjection(origtrkData)
     trkData, width, height = moveProjectedData(trkData)
     ind = nearestpoint(wptData, origtrkData[0])
-    print("indices", ind[0], ind[1], ind[2])
-    print("before SvgTrk", len(trkData[0]))
+#    print("indices", ind[0], ind[1], ind[2])
+#    print("before SvgTrk", len(trkData[0]))
     writeSvgTrk(trkData, width, height, circuit)
     return
 def ScaleGeoJSON(circuit):
@@ -251,13 +251,12 @@ def ScaleGeoJSON(circuit):
         process_geometry(geom, properties, custom_symbol, gpx, circuit)
     gpxxml = gpx.to_xml()
     origtrkData, wptData = parseGpx(gpxxml)
-    print("after parseGpx", len(origtrkData[0]))
     if origtrkData == []:
         print('No data to convert. Terminating.', file = sys.stderr)
         sys.exit(1)
-    print("wptData", wptData[0][0], wptData[1][0], wptData[2][0])
     trkData = calcProjection(origtrkData)
     trkData, width, height = moveProjectedData(trkData)
+    print("ScaleGeoJSON", circuit, width, height)
     return sf
 def mercatorProjection(coord):
     r = 6378137.0
@@ -284,7 +283,7 @@ with open(file_to_open, 'r') as file:
 for i in range(len(circuitsdata)):
     #if circuitsdata[i][1] == "at-1969":
     if True:
-        print(i, "GPX_to_SVG", circuitsdata[i][1])
+#        print(i, "GPX_to_SVG", circuitsdata[i][1])
         sf = ScaleGeoJSON(circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
         cy = int(circuitsdata[i][33])
