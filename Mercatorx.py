@@ -157,6 +157,7 @@ def writeSvgTrk(trkData, width, height, circuit, sf):
             )
         fp.write('</g>\n')
     if len(circularSegments) > 0:
+        print("todo sf", circuit, sf)
         fp.write('<g>\n')
         for segment in circularSegments:
             fp.write('<path d="M')
