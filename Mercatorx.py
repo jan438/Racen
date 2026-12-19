@@ -240,7 +240,6 @@ def GeoJSON_to_SVG(cx, cy, sf, circuit):
     writeSvgTrk(trkData, width, height, circuit)
     return
 def ScaleGeoJSON(circuit):
-    sf = float(0.022)
     custom_symbol = "Red"
     with open('GeoJSON/' + circuit + 's.geojson', 'r') as infile:
         geodata = json.load(infile)
@@ -259,12 +258,10 @@ def ScaleGeoJSON(circuit):
     max_width = float(2700.83)
     max_height = float(3240.17)
     if width > height:
-        scaling_x = (max_width / float(width)) * sf
-        scaling_y = scaling_x
+        sf = max_width / float(width)
     else:
-        scaling_y = (max_height / float(height)) * sf
-        scaling_x = scaling_y
-    print("ScaleGeoJSON", circuit, round(width, 2), round(height, 2), round(scaling_x, 4))
+        sf = max_height / float(height)
+    print("ScaleGeoJSON", circuit, round(width, 2), round(height, 2), round(sf, 4))
     return sf
 def mercatorProjection(coord):
     r = 6378137.0
