@@ -163,7 +163,8 @@ def writeSvgTrk(trkData, width, height, circuit, sf):
             for x, y in generateScaledSegment(segment, height, scale):
                 fp.write(' {} {}'.format(x, y))
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
-            fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(sf, cx, cy))
+            radius = 60 / sf
+            fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(radius, cx, cy))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
         fp.write('<g>\n')
@@ -290,6 +291,5 @@ for i in range(len(circuitsdata)):
         sf = ScaleGeoJSON(circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
         cy = int(circuitsdata[i][33])
-        sf = int(circuitsdata[i][34])
         GeoJSON_to_SVG(cx, cy, sf, circuitsdata[i][1])
 key = input("Wait")
