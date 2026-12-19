@@ -105,6 +105,10 @@ ScaleGeoJSON jp-1962 2392.7 1277.43
 ScaleGeoJSON us-2012 2115.63 1212.76
 ScaleGeoJSON ae-2009 889.22 1894.52
 
+trkData, width, height = moveProjectedData(trkData)
+max_width = float(2700.83)
+max_height = float(3240.17)
+
 
 Count circuit points
 
