@@ -112,6 +112,8 @@ ScaleGeoJSON ae-2009 889.22 1894.52 0.0376
 trkData, width, height = moveProjectedData(trkData)
 max_width = float(2700.83)
 max_height = float(3240.17)
+max_sf = 0.0622 br-1940
+min_sf = 0.022  be-1925
 
 
 Count circuit points
