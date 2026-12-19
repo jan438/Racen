@@ -163,7 +163,7 @@ def writeSvgTrk(trkData, width, height, circuit, sf):
             for x, y in generateScaledSegment(segment, height, scale):
                 fp.write(' {} {}'.format(x, y))
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
-            radius = 60 / sf
+            radius = 200 / sf
             fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(radius, cx, cy))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
@@ -285,8 +285,8 @@ with open(file_to_open, 'r') as file:
         count += 1
 #print(count)
 for i in range(len(circuitsdata)):
-    if circuitsdata[i][1] == "be-1925" or circuitsdata[i][1] == "br-1940":
-    #if True:
+    #if circuitsdata[i][1] == "be-1925" or circuitsdata[i][1] == "br-1940":
+    if True:
 #        print(i, "GPX_to_SVG", circuitsdata[i][1])
         sf = ScaleGeoJSON(circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
