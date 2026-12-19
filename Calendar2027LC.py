@@ -128,7 +128,7 @@ def placeSVG(circuit):
     else:
         scaling_y = (max_height / float(drawing.height)) * scaling_factor
         scaling_x = scaling_y
-    print("placeSVG", circuit, round(drawing.width, 2), round(drawing.height, 2), round(scaling_x, 2))
+    print("placeSVG", circuit, round(drawing.width, 2), round(drawing.height, 2), round(scaling_x, 4))
     drawing.width = drawing.minWidth() * scaling_x
     drawing.height = drawing.height * scaling_y
     drawing.scale(scaling_x, scaling_y)
