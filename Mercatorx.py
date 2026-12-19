@@ -116,7 +116,7 @@ def scaleCoords(coord, height, scale):
 def generateScaledSegment(segment, height, scale):
     for coord in segment:
         yield scaleCoords(coord, height, scale)
-def writeSvgTrk(trkData, width, height, circuit):
+def writeSvgTrk(trkData, width, height, circuit, sf):
     rastermode = False
     maxPixels = 3000
     dropSinglePoints = False
@@ -237,7 +237,7 @@ def GeoJSON_to_SVG(cx, cy, sf, circuit):
     ind = nearestpoint(wptData, origtrkData[0])
 #    print("indices", ind[0], ind[1], ind[2])
 #    print("before SvgTrk", len(trkData[0]))
-    writeSvgTrk(trkData, width, height, circuit)
+    writeSvgTrk(trkData, width, height, circuit, sf)
     return
 def ScaleGeoJSON(circuit):
     custom_symbol = "Red"
