@@ -264,7 +264,7 @@ def ScaleGeoJSON(circuit):
     else:
         scaling_y = (max_height / float(height)) * sf
         scaling_x = scaling_y
-    print("ScaleGeoJSON", circuit, round(width, 2), round(height, 2))
+    print("ScaleGeoJSON", circuit, round(width, 2), round(height, 2), round(scaling_x, 2))
     return sf
 def mercatorProjection(coord):
     r = 6378137.0
