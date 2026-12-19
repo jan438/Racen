@@ -256,8 +256,8 @@ def ScaleGeoJSON(circuit):
         sys.exit(1)
     trkData = calcProjection(origtrkData)
     trkData, width, height = moveProjectedData(trkData)
-    max_width = float(88.0)
-    max_height = float(99.0)
+    max_width = float(2700.83)
+    max_height = float(3240.17)
     if width > height:
         scaling_x = (max_width / float(width)) * sf
         scaling_y = scaling_x
