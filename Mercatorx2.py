@@ -178,7 +178,7 @@ def writeSvgTrk(trkData, width, height, circuit, sf):
         fp.write('</g>\n')
     fp.write('</svg>\n')
     fp.close()
-def GeoJSON_to_SVG(cx, cy, sf, circuit):
+def GeoJSON_to_SVG(sfi, cx, cy, sf, circuit):
     custom_symbol = "Red"
     with open('GeoJSON/' + circuit + 's.geojson', 'r') as infile:
         geodata = json.load(infile)
@@ -232,7 +232,7 @@ def ScaleGeoJSON(circuit):
         sf = max_width / float(width)
     else:
         sf = max_height / float(height)
-    return sf, sfx, sfy        
+    return sf, sfi, sfx, sfy        
 def mercatorProjection(coord):
     r = 6378137.0
     x = r * coord[0] * math.pi / 180.0
@@ -256,9 +256,9 @@ with open(file_to_open, 'r') as file:
 for i in range(len(circuitsdata)):
     if circuitsdata[i][1] == "be-1925" or circuitsdata[i][1] == "br-1940":
     #if True:
-        sf, sfx, sfy = ScaleGeoJSON(circuitsdata[i][1])
+        sf, sfi, sfx, sfy = ScaleGeoJSON(circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
         cy = int(circuitsdata[i][33])
-        GeoJSON_to_SVG(cx, cy, sf, circuitsdata[i][1])
+        GeoJSON_to_SVG(sfi, cx, cy, sf, circuitsdata[i][1])
         print(sfx, sfy, cx, cy)
 key = input("Wait")
