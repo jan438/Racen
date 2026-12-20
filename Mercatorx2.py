@@ -174,7 +174,6 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
                 cnt = cnt + 1
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
             radius = 200 / sf
-            fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(radius, cx, cy))
             fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(radius, sfx, sfy))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
