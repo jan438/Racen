@@ -116,12 +116,10 @@ max_sf = 2.8275 br-1940
 min_sf = 1.0    be-1925
 
 
-Todo startfinish x and y
+Todo startfinish x and y be-1924
 
-todo sf br-1940 2.8274764441747484
-682.327830591239 633.6020866823383 120 760
-todo sf be-1925 0.9999998265207191
-1978.9895456831437 749.991554023698 730 500
+
+writeSvgTrk 31 1979.0 750.0
 
 
 Count circuit points
