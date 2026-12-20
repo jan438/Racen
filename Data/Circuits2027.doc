@@ -118,8 +118,7 @@ min_sf = 1.0    be-1925
 
 Todo startfinish x and y be-1924
 
-
-writeSvgTrk 31 1979.0 750.0
+writeSvgTrk 31 1979.0 750.0 cx 730 cy 500
 
 
 Count circuit points
