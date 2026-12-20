@@ -104,9 +104,9 @@ def moveProjectedData(trkData, sfi):
         sfy = 0
         for i, coord in enumerate(movedSegment):
             if i == sfi:
-                #sfx = coord[0]
-                #sfy = coord[1]
-                print("hallo")
+                sfx = coord[0]
+                sfy = coord[1]
+                print("hallo", sfx, sfy)
         movedtrkData.append(movedSegment)
     return movedtrkData, maxX - minX, maxY - minY, sfx, sfy
 def searchCircularSegments(trkData):
