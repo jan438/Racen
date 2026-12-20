@@ -106,7 +106,6 @@ def moveProjectedData(trkData, sfi):
             if i == sfi:
                 sfx = coord[0]
                 sfy = coord[1]
-                print("hallo", sfx, sfy)
         movedtrkData.append(movedSegment)
     return movedtrkData, maxX - minX, maxY - minY, sfx, sfy
 def searchCircularSegments(trkData):
@@ -246,6 +245,19 @@ def GeoJSON_to_SVG(cx, cy, sf, circuit):
     writeSvgTrk(trkData, width, height, circuit, sf)
     return
 def ScaleGeoJSON(circuit):
+    def nearestpoint(wptData, coords):
+        for j in range(3):
+            if wptData[j][0] == "startfinish":
+                sfi = -1
+                mind = float('inf')
+                for i in range(len(coords)):
+                    coord1 = (wptData[0][2], wptData[0][1])
+                    coord2 = (coords[i][1], coords[i][0])
+                    d = great_circle(coord1, coord2).km
+                    if d < mind:
+                        mind = d
+                        sfi = i
+                return sfi
     custom_symbol = "Red"
     with open('GeoJSON/' + circuit + 's.geojson', 'r') as infile:
         geodata = json.load(infile)
@@ -260,15 +272,15 @@ def ScaleGeoJSON(circuit):
         print('No data to convert. Terminating.', file = sys.stderr)
         sys.exit(1)
     trkData = calcProjection(origtrkData)
-    trkData, width, height, sfx, sfy = moveProjectedData(trkData, 0)
+    sfi = nearestpoint(wptData, origtrkData[0]) 
+    trkData, width, height, sfx, sfy = moveProjectedData(trkData, sfi)  
     max_width = float(2700.83)
     max_height = float(3240.17)
     if width > height:
         sf = max_width / float(width)
     else:
         sf = max_height / float(height)
-    print("ScaleGeoJSON", circuit, round(width, 2), round(height, 2), round(sf, 4))
-    return sf
+    return sf, sfx, sfy        
 def mercatorProjection(coord):
     r = 6378137.0
     x = r * coord[0] * math.pi / 180.0
@@ -295,7 +307,7 @@ for i in range(len(circuitsdata)):
     if circuitsdata[i][1] == "be-1925" or circuitsdata[i][1] == "br-1940":
     #if True:
 #        print(i, "GPX_to_SVG", circuitsdata[i][1])
-        sf = ScaleGeoJSON(circuitsdata[i][1])
+        sf, sfx, sfy = ScaleGeoJSON(circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
         cy = int(circuitsdata[i][33])
         GeoJSON_to_SVG(cx, cy, sf, circuitsdata[i][1])
