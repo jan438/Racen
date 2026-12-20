@@ -119,6 +119,7 @@ min_sf = 1.0    be-1925
 Todo startfinish x and y be-1924
 
 writeSvgTrk 31 1979.0 750.0 cx 730 cy 500
+genseg 31 1832.3 2305.6
 
 
 Count circuit points
