@@ -167,12 +167,15 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
             cnt = 0
             for x, y in genseg:
                 if cnt == sfi:
-                    print("genseg", cnt, round(x, 2), round(y, 2))
+                    sfx = x
+                    sfy = y
+                    print("genseg", cnt, round(sfx, 2), round(sfy, 2))
                 fp.write(' {} {}'.format(x, y))
                 cnt = cnt + 1
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
             radius = 200 / sf
             fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(radius, cx, cy))
+            fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(radius, sfx, sfy))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
         fp.write('<g>\n')
