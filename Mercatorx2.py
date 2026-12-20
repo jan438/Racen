@@ -311,4 +311,5 @@ for i in range(len(circuitsdata)):
         cx = int(circuitsdata[i][32])
         cy = int(circuitsdata[i][33])
         GeoJSON_to_SVG(cx, cy, sf, circuitsdata[i][1])
+        print(sfx, sfy, cx, cy)
 key = input("Wait")
