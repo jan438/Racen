@@ -229,7 +229,6 @@ def ScaleGeoJSON(circuit):
         sys.exit(1)
     trkData = calcProjection(origtrkData)
     sfi = nearestpoint(wptData, origtrkData[0])
-    print("index start finish", sfi)
     trkData, width, height, sfx, sfy = moveProjectedData(trkData, sfi)  
     max_width = float(2700.83)
     max_height = float(3240.17)
