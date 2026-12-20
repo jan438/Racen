@@ -253,7 +253,7 @@ with open(file_to_open, 'r') as file:
         circuitsdata.append(row)
         count += 1
 for i in range(len(circuitsdata)):
-    if circuitsdata[i][1] == "be-1925" or circuitsdata[i][1] == "br-1940":
+    if circuitsdata[i][1] == "be-1925":
     #if True:
         sf, sfi, sfx, sfy = ScaleGeoJSON(circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
