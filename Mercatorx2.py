@@ -211,7 +211,7 @@ def ScaleGeoJSON(circuit):
                 sfi = -1
                 mind = float('inf')
                 for i in range(len(coords)):
-                    coord1 = (wptData[0][2], wptData[0][1])
+                    coord1 = (wptData[j][2], wptData[j][1])
                     coord2 = (coords[i][1], coords[i][0])
                     d = great_circle(coord1, coord2).km
                     if d < mind:
