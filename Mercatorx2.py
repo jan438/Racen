@@ -232,16 +232,11 @@ def GeoJSON_to_SVG(cx, cy, sf, circuit):
         process_geometry(geom, properties, custom_symbol, gpx, circuit)
     gpxxml = gpx.to_xml()
     origtrkData, wptData = parseGpx(gpxxml)
-#    print("after parseGpx", len(origtrkData[0]))
     if origtrkData == []:
         print('No data to convert. Terminating.', file = sys.stderr)
         sys.exit(1)
-#    print("wptData", wptData[0][0], wptData[1][0], wptData[2][0])
     trkData = calcProjection(origtrkData)
     trkData, width, height, sfx, sfy = moveProjectedData(trkData, 0)
-    ind = nearestpoint(wptData, origtrkData[0])
-#    print("indices", ind[0], ind[1], ind[2])
-#    print("before SvgTrk", len(trkData[0]))
     writeSvgTrk(trkData, width, height, circuit, sf)
     return
 def ScaleGeoJSON(circuit):
