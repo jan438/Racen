@@ -193,6 +193,7 @@ def GeoJSON_to_SVG(cx, cy, sf, circuit):
         sys.exit(1)
     trkData = calcProjection(origtrkData)
     trkData, width, height, sfx, sfy = moveProjectedData(trkData, 0)
+    print(trkData[0][0])
     writeSvgTrk(trkData, width, height, circuit, sf)
     return
 def ScaleGeoJSON(circuit):
@@ -223,7 +224,8 @@ def ScaleGeoJSON(circuit):
         sys.exit(1)
     trkData = calcProjection(origtrkData)
     sfi = nearestpoint(wptData, origtrkData[0])
-    trkData, width, height, sfx, sfy = moveProjectedData(trkData, sfi)  
+    trkData, width, height, sfx, sfy = moveProjectedData(trkData, sfi)
+    print(trkData[0][0])
     max_width = float(2700.83)
     max_height = float(3240.17)
     if width > height:
