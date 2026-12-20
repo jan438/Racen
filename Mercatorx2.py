@@ -28,7 +28,6 @@ def process_linestring(geom, properties, gpx, circuit):
     for coord in node:
         gpx_segment.points.append(gpxpy.gpx.GPXTrackPoint(coord[1],  coord[0]))
         cnt += 1
-#    print(circuit, "linestring", cnt)
 def process_point(geom, properties, custom_symbol, gpx, circuit):
     node = geom['coordinates']
     new_wpt = gpxpy.gpx.GPXWaypoint()
@@ -40,7 +39,6 @@ def process_point(geom, properties, custom_symbol, gpx, circuit):
         new_wpt.symbol = symbol
     new_wpt.latitude, new_wpt.longitude = node[1], node[0]
     gpx.waypoints.append(new_wpt)
-    #print(circuit, "point", new_wpt.name)
 def process_geometry(geom, properties, custom_symbol, gpx, circuit):
     geom_type = geom['type']
     if geom_type == 'LineString':
@@ -52,7 +50,6 @@ def parseGpx(gpxxml):
     try:
         gpx = parseString(gpxxml)
     except:
-        print('Terminating.', file = sys.stderr)
         sys.exit(1)
     trkData = []
     for track in gpx.getElementsByTagName('trk'):
@@ -162,7 +159,6 @@ def writeSvgTrk(trkData, width, height, circuit, sf):
             )
         fp.write('</g>\n')
     if len(circularSegments) > 0:
-        print("todo sf", circuit, sf)
         fp.write('<g>\n')
         for segment in circularSegments:
             fp.write('<path d="M')
@@ -194,7 +190,6 @@ def GeoJSON_to_SVG(cx, cy, sf, circuit):
     gpxxml = gpx.to_xml()
     origtrkData, wptData = parseGpx(gpxxml)
     if origtrkData == []:
-        print('No data to convert. Terminating.', file = sys.stderr)
         sys.exit(1)
     trkData = calcProjection(origtrkData)
     trkData, width, height, sfx, sfy = moveProjectedData(trkData, 0)
@@ -225,7 +220,6 @@ def ScaleGeoJSON(circuit):
     gpxxml = gpx.to_xml()
     origtrkData, wptData = parseGpx(gpxxml)
     if origtrkData == []:
-        print('No data to convert. Terminating.', file = sys.stderr)
         sys.exit(1)
     trkData = calcProjection(origtrkData)
     sfi = nearestpoint(wptData, origtrkData[0])
@@ -249,7 +243,6 @@ if sys.platform[0] == "w":
     path = "C:/Users/janbo/OneDrive/Documents/GitHub/Racen"
     os.chdir(path)
 cwd = os.getcwd()
-#print(cwd)
 circuitsdata = []
 file_to_open = "Data/Circuits2027.csv"
 with open(file_to_open, 'r') as file:
@@ -258,11 +251,9 @@ with open(file_to_open, 'r') as file:
     for row in csvreader:
         circuitsdata.append(row)
         count += 1
-#print(count)
 for i in range(len(circuitsdata)):
     if circuitsdata[i][1] == "be-1925" or circuitsdata[i][1] == "br-1940":
     #if True:
-#        print(i, "GPX_to_SVG", circuitsdata[i][1])
         sf, sfx, sfy = ScaleGeoJSON(circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
         cy = int(circuitsdata[i][33])
