@@ -28,7 +28,6 @@ def process_linestring(geom, properties, gpx, circuit):
     for coord in node:
         gpx_segment.points.append(gpxpy.gpx.GPXTrackPoint(coord[1],  coord[0]))
         cnt += 1
-#    print(circuit, "linestring", cnt)
 def process_point(geom, properties, custom_symbol, gpx, circuit):
     node = geom['coordinates']
     new_wpt = gpxpy.gpx.GPXWaypoint()
@@ -40,7 +39,6 @@ def process_point(geom, properties, custom_symbol, gpx, circuit):
         new_wpt.symbol = symbol
     new_wpt.latitude, new_wpt.longitude = node[1], node[0]
     gpx.waypoints.append(new_wpt)
-    #print(circuit, "point", new_wpt.name)
 def process_geometry(geom, properties, custom_symbol, gpx, circuit):
     geom_type = geom['type']
     if geom_type == 'LineString':
@@ -52,7 +50,6 @@ def parseGpx(gpxxml):
     try:
         gpx = parseString(gpxxml)
     except:
-        print('Terminating.', file = sys.stderr)
         sys.exit(1)
     trkData = []
     for track in gpx.getElementsByTagName('trk'):
@@ -93,15 +90,21 @@ def extentOfProjectedData(trkData):
             if coord[1] > maxY:
                 maxY = coord[1]
     return minX, maxX, minY, maxY
-def moveProjectedData(trkData):
+def moveProjectedData(trkData, sfi):
     minX, maxX, minY, maxY = extentOfProjectedData(trkData)
     movedtrkData = []
     for segment in trkData:
         movedSegment = []
         for coord in segment:
             movedSegment.append((coord[0] - minX, coord[1] - minY))
+        sfx = 0
+        sfy = 0
+        for i, coord in enumerate(movedSegment):
+            if i == sfi:
+                sfx = coord[0]
+                sfy = coord[1]
         movedtrkData.append(movedSegment)
-    return movedtrkData, maxX - minX, maxY - minY
+    return movedtrkData, maxX - minX, maxY - minY, sfx, sfy
 def searchCircularSegments(trkData):
     circularSegments = []
     straightSegments = []
@@ -116,7 +119,7 @@ def scaleCoords(coord, height, scale):
 def generateScaledSegment(segment, height, scale):
     for coord in segment:
         yield scaleCoords(coord, height, scale)
-def writeSvgTrk(trkData, width, height, circuit, sf):
+def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
     maxPixels = 3000
     dropSinglePoints = False
     if width <= maxPixels and height <= maxPixels:
@@ -125,6 +128,7 @@ def writeSvgTrk(trkData, width, height, circuit, sf):
         scale = maxPixels / width
     else:
         scale = maxPixels / height
+    print("writeSvgTrk", sfi, round(trkData[0][sfi][0], 1), round(trkData[0][sfi][1], 1), "cx", cx, "cy", cy)
     fp = open("SVG/" + circuit + "x.svg", 'w')
     fp.write( '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n')
     fp.write(('<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" '
@@ -156,15 +160,21 @@ def writeSvgTrk(trkData, width, height, circuit, sf):
             )
         fp.write('</g>\n')
     if len(circularSegments) > 0:
-        print("todo sf", circuit, sf)
         fp.write('<g>\n')
         for segment in circularSegments:
             fp.write('<path d="M')
-            for x, y in generateScaledSegment(segment, height, scale):
+            genseg = generateScaledSegment(segment, height, scale)
+            cnt = 0
+            for x, y in genseg:
+                if cnt == sfi:
+                    sfx = x
+                    sfy = y
+                    print("genseg", cnt, round(sfx, 2), round(sfy, 2))
                 fp.write(' {} {}'.format(x, y))
+                cnt = cnt + 1
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
             radius = 200 / sf
-            fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(radius, cx, cy))
+            fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(radius, sfx, sfy))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
         fp.write('<g>\n')
@@ -176,46 +186,7 @@ def writeSvgTrk(trkData, width, height, circuit, sf):
         fp.write('</g>\n')
     fp.write('</svg>\n')
     fp.close()
-def GeoJSON_to_SVG(cx, cy, sf, circuit):
-    def nearestpoint(wptData, coords):
-        ind = []
-        for j in range(3):
-            if wptData[j][0] == "startfinish":
-                np = -1
-                mind = float('inf')
-                for i in range(len(coords)):
-                    coord1 = (wptData[0][2], wptData[0][1])
-                    coord2 = (coords[i][1], coords[i][0])
-                    d = great_circle(coord1, coord2).km
-                    if d < mind:
-                        mind = d
-                        np = i
-                ind.append(np)
-        for j in range(3):
-            if wptData[j][0] == "sector1":
-                np = -1
-                mind = float('inf')
-                for i in range(len(coords)):
-                    coord1 = (wptData[1][2], wptData[1][1])
-                    coord2 = (coords[i][1], coords[i][0])
-                    d = great_circle(coord1, coord2).km
-                    if d < mind:
-                        mind = d
-                        np = i        
-                ind.append(np)
-        for j in range(3):
-            if wptData[j][0] == "sector2":
-                np = -1
-                mind = float('inf')
-                for i in range(len(coords)):
-                    coord1 = (wptData[2][2], wptData[2][1])
-                    coord2 = (coords[i][1], coords[i][0])
-                    d = great_circle(coord1, coord2).km
-                    if d < mind:
-                        mind = d
-                        np = i        
-                ind.append(np)
-        return ind
+def GeoJSON_to_SVG(sfi, cx, cy, sf, circuit):
     custom_symbol = "Red"
     with open('GeoJSON/' + circuit + 's.geojson', 'r') as infile:
         geodata = json.load(infile)
@@ -226,19 +197,26 @@ def GeoJSON_to_SVG(cx, cy, sf, circuit):
         process_geometry(geom, properties, custom_symbol, gpx, circuit)
     gpxxml = gpx.to_xml()
     origtrkData, wptData = parseGpx(gpxxml)
-#    print("after parseGpx", len(origtrkData[0]))
     if origtrkData == []:
-        print('No data to convert. Terminating.', file = sys.stderr)
         sys.exit(1)
-#    print("wptData", wptData[0][0], wptData[1][0], wptData[2][0])
     trkData = calcProjection(origtrkData)
-    trkData, width, height = moveProjectedData(trkData)
-    ind = nearestpoint(wptData, origtrkData[0])
-#    print("indices", ind[0], ind[1], ind[2])
-#    print("before SvgTrk", len(trkData[0]))
-    writeSvgTrk(trkData, width, height, circuit, sf)
+    trkData, width, height, sfx, sfy = moveProjectedData(trkData, 0)
+    writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy)
     return
 def ScaleGeoJSON(circuit):
+    def nearestpoint(wptData, coords):
+        for j in range(3):
+            if wptData[j][0] == "startfinish":
+                sfi = -1
+                mind = float('inf')
+                for i in range(len(coords)):
+                    coord1 = (wptData[j][2], wptData[j][1])
+                    coord2 = (coords[i][1], coords[i][0])
+                    d = great_circle(coord1, coord2).km
+                    if d < mind:
+                        mind = d
+                        sfi = i
+                return sfi
     custom_symbol = "Red"
     with open('GeoJSON/' + circuit + 's.geojson', 'r') as infile:
         geodata = json.load(infile)
@@ -250,18 +228,17 @@ def ScaleGeoJSON(circuit):
     gpxxml = gpx.to_xml()
     origtrkData, wptData = parseGpx(gpxxml)
     if origtrkData == []:
-        print('No data to convert. Terminating.', file = sys.stderr)
         sys.exit(1)
     trkData = calcProjection(origtrkData)
-    trkData, width, height = moveProjectedData(trkData)
+    sfi = nearestpoint(wptData, origtrkData[0])
+    trkData, width, height, sfx, sfy = moveProjectedData(trkData, sfi)
     max_width = float(2700.83)
     max_height = float(3240.17)
     if width > height:
         sf = max_width / float(width)
     else:
         sf = max_height / float(height)
-    print("ScaleGeoJSON", circuit, round(width, 2), round(height, 2), round(sf, 4))
-    return sf
+    return sf, sfi, sfx, sfy        
 def mercatorProjection(coord):
     r = 6378137.0
     x = r * coord[0] * math.pi / 180.0
@@ -274,7 +251,6 @@ if sys.platform[0] == "w":
     path = "C:/Users/janbo/OneDrive/Documents/GitHub/Racen"
     os.chdir(path)
 cwd = os.getcwd()
-#print(cwd)
 circuitsdata = []
 file_to_open = "Data/Circuits2027.csv"
 with open(file_to_open, 'r') as file:
@@ -283,13 +259,11 @@ with open(file_to_open, 'r') as file:
     for row in csvreader:
         circuitsdata.append(row)
         count += 1
-#print(count)
 for i in range(len(circuitsdata)):
     #if circuitsdata[i][1] == "be-1925" or circuitsdata[i][1] == "br-1940":
     if True:
-#        print(i, "GPX_to_SVG", circuitsdata[i][1])
-        sf = ScaleGeoJSON(circuitsdata[i][1])
+        sf, sfi, sfx, sfy = ScaleGeoJSON(circuitsdata[i][1])
         cx = int(circuitsdata[i][32])
         cy = int(circuitsdata[i][33])
-        GeoJSON_to_SVG(cx, cy, sf, circuitsdata[i][1])
+        GeoJSON_to_SVG(sfi, cx, cy, sf, circuitsdata[i][1])
 key = input("Wait")
