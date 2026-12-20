@@ -166,7 +166,8 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
             genseg = generateScaledSegment(segment, height, scale)
             cnt = 0
             for x, y in genseg:
-                print(cnt, x, y)
+                if cnt == sfi:
+                    print("genseg", cnt, round(x, 2), round(y, 2))
                 fp.write(' {} {}'.format(x, y))
                 cnt = cnt + 1
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
