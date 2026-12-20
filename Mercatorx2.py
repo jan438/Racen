@@ -120,7 +120,7 @@ def generateScaledSegment(segment, height, scale):
     for coord in segment:
         yield scaleCoords(coord, height, scale)
 def writeSvgTrk(trkData, width, height, circuit, sf, sfi):
-    print("writeSvgTrk", sfi, trkData[0][sfi][0], trkData[0][sfi][1])
+    print("writeSvgTrk", sfi, round(trkData[0][sfi][0], 1), round(trkData[0][sfi][1], 1))
     maxPixels = 3000
     dropSinglePoints = False
     if width <= maxPixels and height <= maxPixels:
