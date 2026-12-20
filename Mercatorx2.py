@@ -120,7 +120,6 @@ def generateScaledSegment(segment, height, scale):
     for coord in segment:
         yield scaleCoords(coord, height, scale)
 def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
-    print("writeSvgTrk", sfi, round(trkData[0][sfi][0], 1), round(trkData[0][sfi][1], 1), "cx", cx, "cy", cy)
     maxPixels = 3000
     dropSinglePoints = False
     if width <= maxPixels and height <= maxPixels:
@@ -129,6 +128,8 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
         scale = maxPixels / width
     else:
         scale = maxPixels / height
+    x, y = scaleCoords(trkData[0][sfi], height, scale)
+    print("writeSvgTrk", sfi, round(trkData[0][sfi][0], 1), round(trkData[0][sfi][1], 1), "cx", cx, "cy", cy)
     fp = open("SVG/" + circuit + "x.svg", 'w')
     fp.write( '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n')
     fp.write(('<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" '
