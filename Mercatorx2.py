@@ -93,15 +93,22 @@ def extentOfProjectedData(trkData):
             if coord[1] > maxY:
                 maxY = coord[1]
     return minX, maxX, minY, maxY
-def moveProjectedData(trkData):
+def moveProjectedData(trkData, sfi):
     minX, maxX, minY, maxY = extentOfProjectedData(trkData)
     movedtrkData = []
     for segment in trkData:
         movedSegment = []
         for coord in segment:
             movedSegment.append((coord[0] - minX, coord[1] - minY))
+        sfx = 0
+        sfy = 0
+        for index, coord in movedSegment:
+            if index == sfi:
+                #sfx = coord[0]
+                #sfy = coord[1]
+                print("hallo")
         movedtrkData.append(movedSegment)
-    return movedtrkData, maxX - minX, maxY - minY
+    return movedtrkData, maxX - minX, maxY - minY, sfx, sfy
 def searchCircularSegments(trkData):
     circularSegments = []
     straightSegments = []
@@ -232,7 +239,7 @@ def GeoJSON_to_SVG(cx, cy, sf, circuit):
         sys.exit(1)
 #    print("wptData", wptData[0][0], wptData[1][0], wptData[2][0])
     trkData = calcProjection(origtrkData)
-    trkData, width, height = moveProjectedData(trkData)
+    trkData, width, height, sfx, sfy = moveProjectedData(trkData, 0)
     ind = nearestpoint(wptData, origtrkData[0])
 #    print("indices", ind[0], ind[1], ind[2])
 #    print("before SvgTrk", len(trkData[0]))
@@ -253,7 +260,7 @@ def ScaleGeoJSON(circuit):
         print('No data to convert. Terminating.', file = sys.stderr)
         sys.exit(1)
     trkData = calcProjection(origtrkData)
-    trkData, width, height = moveProjectedData(trkData)
+    trkData, width, height, sfx, sfy = moveProjectedData(trkData, 0)
     max_width = float(2700.83)
     max_height = float(3240.17)
     if width > height:
