@@ -128,7 +128,6 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
         scale = maxPixels / width
     else:
         scale = maxPixels / height
-    x, y = scaleCoords(trkData[0][sfi], height, scale)
     print("writeSvgTrk", sfi, round(trkData[0][sfi][0], 1), round(trkData[0][sfi][1], 1), "cx", cx, "cy", cy)
     fp = open("SVG/" + circuit + "x.svg", 'w')
     fp.write( '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n')
