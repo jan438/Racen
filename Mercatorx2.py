@@ -102,8 +102,8 @@ def moveProjectedData(trkData, sfi):
             movedSegment.append((coord[0] - minX, coord[1] - minY))
         sfx = 0
         sfy = 0
-        for index, coord in movedSegment:
-            if index == sfi:
+        for i, coord in enumerate(movedSegment):
+            if i == sfi:
                 #sfx = coord[0]
                 #sfy = coord[1]
                 print("hallo")
