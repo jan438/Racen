@@ -163,7 +163,8 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
         fp.write('<g>\n')
         for segment in circularSegments:
             fp.write('<path d="M')
-            for x, y in generateScaledSegment(segment, height, scale):
+            genseg = generateScaledSegment(segment, height, scale)
+            for x, y in genseg:
                 fp.write(' {} {}'.format(x, y))
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
             radius = 200 / sf
