@@ -226,6 +226,7 @@ def GeoJSON_to_SVG(cx, circuit):
         ind2 = -1
         ind3 = -1
         for j in range(3):
+            print("startfinish", wptData[j][0])
             if wptData[j][0] == "startfinish":
                 np = -1
                 mind = float('inf')
@@ -237,7 +238,9 @@ def GeoJSON_to_SVG(cx, circuit):
                         mind = d
                         np = i
                 ind1 = np
+                print("found startfinish")
         for j in range(3):
+            print("to sector1")
             if wptData[j][0] == "sector1":
                 np = -1
                 mind = float('inf')
