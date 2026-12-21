@@ -226,7 +226,6 @@ def GeoJSON_to_SVG(cx, circuit):
         ind2 = -1
         ind3 = -1
         for j in range(3):
-            print("startfinish", wptData[j][0])
             if wptData[j][0] == "startfinish":
                 np = -1
                 mind = float('inf')
@@ -238,9 +237,7 @@ def GeoJSON_to_SVG(cx, circuit):
                         mind = d
                         np = i
                 ind1 = np
-                print("found startfinish")
         for j in range(3):
-            print("sector1", wptData[j][0])
             if wptData[j][0] == "sector1":
                 np = -1
                 mind = float('inf')
@@ -252,22 +249,18 @@ def GeoJSON_to_SVG(cx, circuit):
                         mind = d
                         np = i        
                 ind2 = np
-                print("found sector1")
         for j in range(3):
-            print("sector2", wptData[j][0])
             if wptData[j][0] == "sector2":
                 np = -1
                 mind = float('inf')
                 coord1 = (wptData[j][2], wptData[j][1])
                 for i in range(len(coords)):
-                    coord1 = (wptData[2][2], wptData[2][1])
                     coord2 = (coords[i][1], coords[i][0])
                     d = great_circle(coord1, coord2).km
                     if d < mind:
                         mind = d
                         np = i        
                 ind3 = np
-                print("found sector2")
         return ind1, ind2, ind3
     custom_symbol = "Red"
     with open('GeoJSON/' + circuit + 'p.geojson', 'r') as infile:
