@@ -158,7 +158,7 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind1, ind2, ind3):
         scale = maxPixels / width
     else:
         scale = maxPixels / height
-    fp = open("SVG/" + circuit + "p.svg", 'w')
+    fp = open("SVG/" + circuit + "p2.svg", 'w')
     fp.write( '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n')
     fp.write(('<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" '
               '"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n'))
