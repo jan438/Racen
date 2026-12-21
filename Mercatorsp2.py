@@ -196,7 +196,12 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind1, ind2, ind3):
                 fp.write(' {} {}'.format(x, y))
             fp.write('" style="fill:url(#gradient1);stroke:none"/>\n')
             if circuit =="at-1969":
-                # 1 52 15
+                # 1 15 52
+                # 1 2 3
+                # ind1:ind2  sec1
+                # ind2:ind3  sec2
+                # ind3:      sec3b
+                # :ind1.     sec3e
                 sector1 = segment[ind1:ind3+1]
                 sector2 = segment[ind3:ind2+1]
                 sector3b = segment[ind2:]
