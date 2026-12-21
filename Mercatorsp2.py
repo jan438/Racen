@@ -201,10 +201,10 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind1, ind2, ind3):
                 # ind1:ind2  sec1
                 # ind2:ind3  sec2
                 # ind3:      sec3b
-                # :ind1.     sec3e
-                sector1 = segment[ind1:ind3+1]
-                sector2 = segment[ind3:ind2+1]
-                sector3b = segment[ind2:]
+                # :ind1      sec3e
+                sector1 = segment[ind1:ind2+1]
+                sector2 = segment[ind2:ind3+1]
+                sector3b = segment[ind3:]
                 sector3e = segment[:ind1+1]
                 fp.write('<path d="M')
                 for x, y in generateScaledSegment(sector1, height, scale):
