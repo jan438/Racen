@@ -191,6 +191,10 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind1, ind2, ind3):
     if len(circularSegments) > 0:
         fp.write('<g>\n')
         for segment in circularSegments:
+            fp.write('<path d="M')
+            for x, y in generateScaledSegment(segment, height, scale):
+                fp.write(' {} {}'.format(x, y))
+            fp.write('" style="fill:url(#gradient1);stroke:none"/>\n')
             if (ind3>ind2 and ind2>ind1 and ind3>ind1):
                 # 1 2 3
                 # seq 6
