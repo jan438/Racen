@@ -262,6 +262,18 @@ def GeoJSON_to_SVG(cx, circuit):
                         mind = d
                         np = i        
                 ind3 = np
+        if (ind1<ind3 and ind3<ind2 and ind1<ind2):
+            print("132 1  :1s1b 2:s1e 3:2s2 1:3s3", circuit)
+        if (ind2<ind1 and ind2<ind3 and ind1<ind3):
+            print("213 2  2:1s1 :2s2b 3:s2e 1:3s3", circuit)                                   
+        if (ind3<ind2 and ind2<ind1 and ind3<ind1):
+            print("321 3 2:1s1 3:2s2 :3s3b 1:s3e", circuit)
+        if (ind1>ind3 and ind3>ind2 and ind1>ind2):
+            print("231 4 1:s1b :2s1e 2:3s2 3:1s3", circuit)      
+        if (ind2>ind1 and ind2>ind3 and ind1>ind3):
+            print("312 5 1:2s1 2:s2b :3s2e 3:1s3", circuit) 
+        if (ind3>ind2 and ind2>ind1 and ind3>ind1):
+            print("123 6 1:2s1 2:3s2 3:s3b :1s3e", circuit)	       
         return ind1, ind2, ind3
     custom_symbol = "Red"
     with open('GeoJSON/' + circuit + 'p.geojson', 'r') as infile:
