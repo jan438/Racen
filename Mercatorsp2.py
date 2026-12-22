@@ -196,8 +196,8 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind1, ind2, ind3):
                 fp.write(' {} {}'.format(x, y))
             fp.write('" style="fill:url(#gradient1);stroke:none"/>\n')
             if (ind3>ind2 and ind2>ind1 and ind3>ind1):
-                # 1 2 3
-                # seq 6
+                #123 6 1:2s1 2:3s2 3:s3b :1s3e at-1969
+                #1 15 52
                 sector1 = segment[ind1:ind2+1]
                 sector2 = segment[ind2:ind3+1]
                 sector3b = segment[ind3:]
@@ -218,6 +218,17 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind1, ind2, ind3):
                 for x, y in generateScaledSegment(sector3e, height, scale):
                     fp.write(' {} {}'.format(x, y))
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
+            if (ind1>ind3 and ind3>ind2 and ind1>ind2):   
+                #231 4 1:s1b :2s1e 2:3s2 3:1s3 ae-2009
+                #134 27 72
+                sector1b = segment[ind1:]
+                sector1e = segment[:ind2+1]
+                sector2 = segment[ind2:ind3+1]
+                sector3 = segment[ind3:ind1+1]
+                fp.write('<path d="M')
+                for x, y in generateScaledSegment(sector1b, height, scale):
+                    fp.write(' {} {}'.format(x, y))
+                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
         fp.write('</g>\n')
     fp.write('</svg>\n')
     fp.close()
