@@ -196,7 +196,7 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind1, ind2, ind3):
                 fp.write(' {} {}'.format(x, y))
             fp.write('" style="fill:url(#gradient1);stroke:none"/>\n')
             if (ind3>ind2 and ind2>ind1 and ind3>ind1):
-                #123 6 1:2s1 2:3s2 3:s3b :1s3e at-1969
+                #123 6 1:2s1 2:3s2 3:s3b :1s3e
                 sector1 = segment[ind1:ind2+1]
                 sector2 = segment[ind2:ind3+1]
                 sector3b = segment[ind3:]
@@ -218,7 +218,7 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind1, ind2, ind3):
                     fp.write(' {} {}'.format(x, y))
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
             if (ind1>ind3 and ind3>ind2 and ind1>ind2):   
-                #231 4 1:s1b :2s1e 2:3s2 3:1s3 ae-2009
+                #231 4 1:s1b :2s1e 2:3s2 3:1s3
                 sector1b = segment[ind1:]
                 sector1e = segment[:ind2+1]
                 sector2 = segment[ind2:ind3+1]
@@ -335,7 +335,7 @@ with open(file_to_open, 'r') as file:
         count += 1
 #print(count)
 for i in range(len(circuitsdata)):
-    if circuitsdata[i][1] == "at-1969" or circuitsdata[i][1] == "ae-2009" or circuitsdata[i][1] == "au-1953" or circuitsdata[i][1] == "az-2016":
+    if circuitsdata[i][1] == "at-1969" or circuitsdata[i][1] == "ae-2009" or circuitsdata[i][1] == "au-1953" or circuitsdata[i][1] == "az-2016" or circuitsdata[i][1] == "be-1925":
     #if not circuitsdata[i][1] == "es-2026":
     #if True:
         cx = i
