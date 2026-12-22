@@ -337,7 +337,7 @@ with open(file_to_open, 'r') as file:
         count += 1
 #print(count)
 for i in range(len(circuitsdata)):
-    if circuitsdata[i][1] == "at-1969" or circuitsdata[i][1] == "ae-2009":
+    if circuitsdata[i][1] == "at-1969" or circuitsdata[i][1] == "ae-2009" or circuitsdata[i][1] == "au-1953":
     #if not circuitsdata[i][1] == "es-2026":
     #if True:
         cx = i
