@@ -229,6 +229,10 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind1, ind2, ind3):
                 for x, y in generateScaledSegment(sector1b, height, scale):
                     fp.write(' {} {}'.format(x, y))
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
+                fp.write('<path d="M')
+                for x, y in generateScaledSegment(sector1e, height, scale):
+                    fp.write(' {} {}'.format(x, y))
+                fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec1color))
         fp.write('</g>\n')
     fp.write('</svg>\n')
     fp.close()
