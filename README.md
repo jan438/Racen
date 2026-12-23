@@ -2,6 +2,8 @@ This repository is used to create a PDF-document of 3 pages with the 2026 Formul
 
 Many thanks to Tomislav Bacinger who provided the geo data to create the circuit-diagrams.
 Tools used ReportLab, OpenStreetMap, Gimp, Inkscape, Potrace Ubuntu, New Calendar Android.
+The Mercator projection code is based on the project gpx2svg of Tobias Leopold licenced under GPL-3.0 homepage https://nasauber.de/opensource/gpx2svg/.
+The geoJSON pitlane data is from scluba and licensed under the MIT Licence https://github.com/scluba/f1-circuit-geodata.
 
 MIT License
 
