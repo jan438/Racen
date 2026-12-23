@@ -306,17 +306,5 @@ for i in range(len(raceevents)):
         if col == 4:
             col = 0
             row = row - 1
-if rastermode:
-    my_canvas.setLineWidth(0.05)
-    my_canvas.setStrokeColor(HexColor('#ffffff'))
-    d = 3
-    cntverlines = round(A4_width / d)
-    cnthorlines = round(A4_height / d)
-    # vertical lines
-    for j in range(cntverlines):
-        my_canvas.line(j * d, 0, j * d, A4_height)
-    # horizontal lines
-    for j in range(cnthorlines):
-        my_canvas.line(0, j * d, A4_width, j * d)
 my_canvas.save()
 key = input("Wait")
