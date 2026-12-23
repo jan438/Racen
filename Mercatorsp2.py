@@ -283,24 +283,6 @@ def writeSvgTrk(trkData, pitData, width, height, circuit, ind1, ind2, ind3):
                 for x, y in generateScaledSegment(sector3, height, scale):
                     fp.write(' {} {}'.format(x, y))
                 fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(sec3color))
-    if len(straightSegments) > 0:
-        fp.write('<g>\n')
-        for segment in straightSegments:
-            fp.write('<path d="M')
-            for x, y in generateScaledSegment(segment, height, scale):
-                fp.write(' {} {}'.format(x, y))
-            fp.write('" style="fill:none;stroke:blue"/>\n')
-        fp.write('</g>\n')
-    print("pitData", len(pitData))
-    circularSegments, straightSegments = searchCircularSegments(pitData)
-    if len(straightSegments) > 0:
-        fp.write('<g>\n')
-        for segment in straightSegments:
-            fp.write('<path d="M')
-            for x, y in generateScaledSegment(segment, height, scale):
-                fp.write(' {} {}'.format(x, y))
-            fp.write('" style="fill:none;stroke-width:7;stroke:{}"/>\n'.format(pitcolor))
-        fp.write('</g>\n')
         fp.write('</g>\n')
     fp.write('</svg>\n')
     fp.close()
