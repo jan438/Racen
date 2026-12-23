@@ -44,7 +44,7 @@ width = A4_width
 height = A4_height
 arcdim = 20.0
 calfont = "LiberationSerif"
-rastermode = False
+rastermode = True
 
 class RaceEvent:
     def __init__(self, summary, day, location, description, starttime, endtime, month):
@@ -253,6 +253,8 @@ for i in range(len(raceevents)):
     my_canvas.setLineWidth(0.5)
     my_canvas.setStrokeColor(HexColor(rustedgold))
     my_canvas.rect(leftmargin + col * colwidth, (row - 1) * rowheight + bottommargin, colwidth, rowheight, stroke=1, fill=0)
+    if rastermode:
+        my_canvas.rect(leftmargin + col * colwidth + 20, (row - 1) * rowheight + 20 + bottommargin, colwidth - 30, rowheight - 30, stroke=1, fill=0)
     raceevent = raceevents[i]
     summary = raceevents[i].summary
     partindex = summary.find(" (")
