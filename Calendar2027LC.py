@@ -254,7 +254,7 @@ for i in range(len(raceevents)):
     my_canvas.setStrokeColor(HexColor(rustedgold))
     my_canvas.rect(leftmargin + col * colwidth, (row - 1) * rowheight + bottommargin, colwidth, rowheight, stroke=1, fill=0)
     if rastermode:
-        my_canvas.rect(leftmargin + col * colwidth + 40, (row - 1) * rowheight + 25 + bottommargin, colwidth - 40, rowheight - 40, stroke=1, fill=0)
+        my_canvas.rect(leftmargin + col * colwidth + 40, (row - 1) * rowheight + 25 + bottommargin, colwidth - 45, rowheight - 40, stroke=1, fill=0)
     raceevent = raceevents[i]
     summary = raceevents[i].summary
     partindex = summary.find(" (")
