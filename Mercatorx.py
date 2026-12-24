@@ -138,7 +138,7 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi):
               'viewBox="0 0 {width} {height}">\n').format(unit = unit,
                                                           width = width * scale,
                                                           height = height * scale))
-    fp.write(f'<defs><radialGradient id="grad2" cx="50%" cy="50%" r="50%" fx="50%" fy="50%"><stop offset="50%" stop-color="#ce9e62" /><stop offset="100%" stop-color="#4b6777" /></radialGradient></defs>')
+    fp.write(f'<defs><radialGradient id="grad1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%"><stop offset="50%" stop-color="#ce9e62" /><stop offset="100%" stop-color="#4b6777" /></radialGradient></defs>')
     circularSegments, straightSegments = searchCircularSegments(trkData)
     realCircularSegments = []
     singlePoints = []
@@ -173,7 +173,7 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi):
                 cnt = cnt + 1
             fp.write(' Z" style="fill:#4b6777;stroke:none"/>\n')
             radius = 200 / sf
-            fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad2)" />\n'.format(radius, sfx, sfy))
+            fp.write('<circle r="{}" cx="{}" cy="{}" fill="url(#grad1)" />\n'.format(radius, sfx, sfy))
         fp.write('</g>\n')
     if len(straightSegments) > 0:
         fp.write('<g>\n')
