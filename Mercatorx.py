@@ -119,7 +119,7 @@ def scaleCoords(coord, height, scale):
 def generateScaledSegment(segment, height, scale):
     for coord in segment:
         yield scaleCoords(coord, height, scale)
-def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
+def writeSvgTrk(trkData, width, height, circuit, sf, sfi):
     maxPixels = 3000
     dropSinglePoints = False
     if width <= maxPixels and height <= maxPixels:
@@ -128,7 +128,6 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
         scale = maxPixels / width
     else:
         scale = maxPixels / height
-    print("writeSvgTrk", sfi, round(trkData[0][sfi][0], 1), round(trkData[0][sfi][1], 1), "cx", cx, "cy", cy)
     fp = open("SVG/" + circuit + "x.svg", 'w')
     fp.write( '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n')
     fp.write(('<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" '
@@ -139,7 +138,7 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
               'viewBox="0 0 {width} {height}">\n').format(unit = unit,
                                                           width = width * scale,
                                                           height = height * scale))
-    fp.write(f'<defs><radialGradient id="grad1" cx="{cx}%" cy="{cy}%" r="7%"><stop offset="0%" stop-color="{rustedgold}" /><stop offset="100%" stop-color="{silverhead}" /></radialGradient><radialGradient id="grad2" cx="50%" cy="50%" r="50%" fx="50%" fy="50%"><stop offset="50%" stop-color="#ce9e62" /><stop offset="100%" stop-color="#4b6777" /></radialGradient></defs>')
+    fp.write(f'<defs><radialGradient id="grad2" cx="50%" cy="50%" r="50%" fx="50%" fy="50%"><stop offset="50%" stop-color="#ce9e62" /><stop offset="100%" stop-color="#4b6777" /></radialGradient></defs>')
     circularSegments, straightSegments = searchCircularSegments(trkData)
     realCircularSegments = []
     singlePoints = []
@@ -186,7 +185,7 @@ def writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy):
         fp.write('</g>\n')
     fp.write('</svg>\n')
     fp.close()
-def GeoJSON_to_SVG(sfi, cx, cy, sf, circuit):
+def GeoJSON_to_SVG(sfi, sf, circuit):
     custom_symbol = "Red"
     with open('GeoJSON/' + circuit + 's.geojson', 'r') as infile:
         geodata = json.load(infile)
@@ -201,7 +200,7 @@ def GeoJSON_to_SVG(sfi, cx, cy, sf, circuit):
         sys.exit(1)
     trkData = calcProjection(origtrkData)
     trkData, width, height, sfx, sfy = moveProjectedData(trkData, 0)
-    writeSvgTrk(trkData, width, height, circuit, sf, sfi, cx, cy)
+    writeSvgTrk(trkData, width, height, circuit, sf, sfi)
     return
 def ScaleGeoJSON(circuit):
     def nearestpoint(wptData, coords):
@@ -260,10 +259,8 @@ with open(file_to_open, 'r') as file:
         circuitsdata.append(row)
         count += 1
 for i in range(len(circuitsdata)):
-    if circuitsdata[i][1] == "be-1925":
-    #if True:
+    #if circuitsdata[i][1] == "be-1925":
+    if True:
         sf, sfi, sfx, sfy = ScaleGeoJSON(circuitsdata[i][1])
-        cx = int(circuitsdata[i][32])
-        cy = int(circuitsdata[i][33])
-        GeoJSON_to_SVG(sfi, cx, cy, sf, circuitsdata[i][1])
+        GeoJSON_to_SVG(sfi, sf, circuitsdata[i][1])
 key = input("Wait")
