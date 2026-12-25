@@ -144,7 +144,7 @@ def drawRect(c, x, y, w, h):
     p.setStrokeWidth = 2
     p.rect(x, y, w, h)
     c.clipPath(p, stroke = 1)
-    c.linearGradient(x, y, x, y, (white, blue), (0, 1))
+    c.linearGradient(x, y, x, 0, (white, blue), (0, 1))
     c.restoreState()
 
 if sys.platform[0] == 'l':
@@ -260,7 +260,8 @@ for i in range(len(raceevents)):
     my_canvas.setLineWidth(0.5)
     my_canvas.setStrokeColor(HexColor(rustedgold))
     my_canvas.rect(leftmargin + col * colwidth, (row - 1) * rowheight + bottommargin, colwidth, rowheight, stroke=1, fill=0)
-    #drawRect(my_canvas, leftmargin + col * colwidth, (row - 1) * rowheight + bottommargin, colwidth, rowheight)
+    # todo
+    # drawRect(my_canvas, leftmargin + col * colwidth, (row - 1) * rowheight + bottommargin, colwidth, rowheight)
     my_canvas.rect(leftmargin + col * colwidth + 40, (row - 1) * rowheight + 25 + bottommargin, colwidth - 45, rowheight - 35, stroke=1, fill=0)
     raceevent = raceevents[i]
     summary = raceevents[i].summary
