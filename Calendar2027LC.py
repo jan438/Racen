@@ -279,8 +279,8 @@ for i in range(len(raceevents)):
         state = raceevent.summary[stateindex + 20:len(raceevent.summary) - 1]
         cx = lookupcircuit(state)
         sc = float(circuitsdata[cx][35])
-        locx = int(circuitsdata[cx][26])
-        locy = int(circuitsdata[cx][27])
+        locx = float(circuitsdata[cx][26])
+        locy = float(circuitsdata[cx][27])
         cirx = int(circuitsdata[cx][28])
         ciry = int(circuitsdata[cx][29])
         drawing = scaleSVG('Location/' + state + 'R.svg', sc)
