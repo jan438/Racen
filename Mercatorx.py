@@ -259,8 +259,8 @@ with open(file_to_open, 'r') as file:
         circuitsdata.append(row)
         count += 1
 for i in range(len(circuitsdata)):
-    #if circuitsdata[i][1] == "be-1925":
-    if True:
+    if circuitsdata[i][1] == "mx-1962":
+    #if True:
         sf, sfi, sfx, sfy = ScaleGeoJSON(circuitsdata[i][1])
         GeoJSON_to_SVG(sfi, sf, circuitsdata[i][1])
 key = input("Wait")
